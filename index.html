@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>رياضيات برو | المنصة الاحترافية للرخصة المهنية للرياضيات (1 و 2)</title>
+  <style>
+    :root {
+      --navy: #1e1b4b;
+      --navy-2: #312e81;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #dc2626;
+      --rose-soft: #fef2f2;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.65; overflow-x: hidden; }
+    .math-expr { display: inline-block; direction: ltr; unicode-bidi: isolate; font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-weight: 700; color: #1e1b4b; background: #eef2ff; padding: 1px 6px; border-radius: 6px; font-size: 0.98em; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 16px; }
+    header.topbar { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 16px rgba(30,27,75,.2); }
+    .topbar-inner { max-width: 1020px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
+    .brand-logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #6366f1, #10b981); display: grid; place-items: center; font-size: 1.25rem; font-weight: 900; color: #fff; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: .8rem; font-weight: 700; background: rgba(255,255,255,.14); color: #fff; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
+    .hero { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #065f46 100%); color: #fff; border-radius: 22px; padding: 26px 22px; margin-bottom: 18px; position: relative; overflow: hidden; }
+    .hero h1 { margin: 8px 0 10px; font-size: clamp(1.4rem, 3.2vw, 2.05rem); line-height: 1.35; }
+    .hero p { margin: 0 0 16px; color: #e2e8f0; font-size: .96rem; max-width: 720px; }
+    .track-switcher { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 16px 0 18px; }
+    .track-btn { text-align: right; cursor: pointer; border-radius: 16px; padding: 16px; border: 2px solid rgba(255,255,255,.22); background: rgba(255,255,255,.09); color: #fff; transition: .2s ease; font-family: inherit; }
+    .track-btn:hover { background: rgba(255,255,255,.16); transform: translateY(-1px); }
+    .track-btn.active { background: #ffffff; color: var(--navy); border-color: #fbbf24; box-shadow: 0 10px 26px rgba(0,0,0,.22); }
+    .track-btn .t-title { font-size: 1.05rem; font-weight: 800; display: block; margin-bottom: 4px; }
+    .track-btn .t-sub { font-size: .82rem; opacity: .88; display: block; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: .92rem; border: none; cursor: pointer; text-decoration: none; font-family: inherit; transition: .18s ease; }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--indigo); color: #fff; }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover { background: #047857; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1; }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-sm { padding: 7px 12px; font-size: .82rem; border-radius: 9px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .hidden { display: none !important; }
+    .input { width: 100%; padding: 11px 14px; border-radius: 11px; border: 1.5px solid #cbd5e1; font-size: .95rem; font-family: inherit; background: #fff; }
+    .input:focus { outline: none; border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(79,70,229,.15); }
+    .opt-btn { width: 100%; text-align: right; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px 14px; margin-bottom: 9px; font-size: .95rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: inherit; transition: .15s; }
+    .opt-btn:hover { border-color: var(--indigo); background: var(--indigo-soft); }
+    .opt-btn.selected { border-color: var(--indigo); background: #e0e7ff; font-weight: 700; }
+    .opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: #065f46; font-weight: 700; }
+    .opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: #991b1b; }
+    .opt-btn.struck { opacity: .45; text-decoration: line-through; }
+    .strike-mini { font-size: .75rem; padding: 3px 7px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; color: #475569; cursor: pointer; }
+    .std-bar-wrap { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; margin-top: 6px; }
+    .std-bar { height: 100%; border-radius: 999px; transition: width .4s ease; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 8px; font-size: .76rem; font-weight: 700; }
+    .b-red { background: #fee2e2; color: #991b1b; }
+    .b-amber { background: #fef3c7; color: #92400e; }
+    .b-green { background: #d1fae5; color: #065f46; }
+    .b-indigo { background: #e0e7ff; color: #3730a3; }
+    .q-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .q-dot { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: .78rem; font-weight: 700; cursor: pointer; }
+    .q-dot.ans { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .q-dot.cur { outline: 2.5px solid var(--amber); }
+    .q-dot.flag { background: #fef3c7; border-color: var(--amber); color: #92400e; }
+    .playbook-box { background: linear-gradient(135deg, #1e1b4b, #0f766e); color: #fff; border-radius: 18px; padding: 20px; margin: 16px 0; }
+    .playbook-box h3 { margin: 6px 0 8px; font-size: 1.12rem; }
+    .playbook-box p { margin: 0 0 10px; color: #e2e8f0; font-size: .9rem; }
+    #btn-res-download-playbook { width: 100%; white-space: normal; text-align: center; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 11px 18px; border-radius: 14px; max-width: min(90vw, 380px); text-align: center; font-size: .88rem; font-weight: 700; z-index: 999; box-shadow: 0 12px 30px rgba(0,0,0,.28); }
+    .qk-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: #fff; }
+    .qk-card h4 { margin: 0 0 8px; color: var(--navy); font-size: .95rem; }
+    .qk-card ul { margin: 0; padding-right: 18px; font-size: .86rem; color: #334155; }
+    .svg-frame { text-align: center; margin: 12px 0; }
+    .svg-frame img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid #cbd5e1; }
+    .price-card { border: 1.5px solid var(--border); border-radius: 18px; padding: 18px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+    .price-card.featured { border-color: var(--indigo); box-shadow: 0 12px 28px rgba(79,70,229,.14); position: relative; }
+    .price-num { font-size: 1.7rem; font-weight: 900; color: var(--navy); margin: 6px 0; }
+    .flashcard { background: #fff; border: 2px solid var(--indigo); border-radius: 16px; padding: 20px; min-height: 150px; cursor: pointer; }
+    @media print { * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo">∫</div>
+      <div>
+        <div>رياضيات برو | Math Pro</div>
+        <div style="font-size:.73rem;opacity:.82;font-weight:500;">الرخصة المهنية — مساران مستقلان (1 و 2)</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span id="hdr-track-pill" class="pill">📐 مسار الرياضيات 1</span>
+      <button id="btn-logout" class="btn btn-sm btn-outline hidden" onclick="logoutSub()">خروج</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- VIEW 1: LANDING -->
+  <section id="view-landing">
+    <div class="hero">
+      <span class="pill">🎯 متوافق مع معايير هيئة تقويم التعليم والتدريب (ETEC)</span>
+      <h1>منصة واحدة بمسارين مستقلين تماماً للوصول إلى رتبة «متقدم 70+» و«خبير 80+» في الرياضيات</h1>
+      <p>اختر مسار اختبارك الرسمي بدقة: لكل مسار معاييره المستقلة، واختباره التشخيصي المجاني، وبنك أسئلته التكيفي، ودليله البصري والتكتيكي الخاص.</p>
+
+      <div class="track-switcher">
+        <button id="sw-m1" class="track-btn active" onclick="selectTrack('m1')">
+          <span class="t-title">📐 مسار الرياضيات 1 (ابتدائي / متوسط)</span>
+          <span class="t-sub">11 معياراً رسمياً (6.3.1 – 6.3.11) • الأعداد، الجبر، الهندسة، القياس، الإحصاء، التدريس</span>
+        </button>
+        <button id="sw-m2" class="track-btn" onclick="selectTrack('m2')">
+          <span class="t-title">∫ مسار الرياضيات 2 (ثانوي)</span>
+          <span class="t-sub">12 معياراً رسمياً (6.4.1 – 6.4.12) • المركبة، المصفوفات، القطوع، المثلثات، التفاضل والتكامل</span>
+        </button>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-amber" onclick="startFreePreview()">⚡ ابدأ التشخيص المجاني (10 أسئلة)</button>
+        <button class="btn btn-outline" onclick="scrollToEl('sec-activate')">🔑 لدي كود تفعيل من سلة</button>
+        <button class="btn btn-emerald" onclick="scrollToEl('sec-pricing')">🛒 باقات الاشتراك الفوري</button>
+      </div>
+      
+    </div>
+
+    <!-- Track Standards Overview -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h2 id="land-std-title" style="margin:0;font-size:1.1rem;color:var(--navy);">خريطة معايير المسار المختار</h2>
+        <span id="land-std-badge" class="badge b-indigo"></span>
+      </div>
+      <div id="land-std-grid" class="grid-3"></div>
+    </div>
+
+    <!-- Activation Box -->
+    <div id="sec-activate" class="card">
+      <h2 style="margin:0 0 6px;font-size:1.15rem;color:var(--navy);">🔑 تفعيل اشتراكك بكود سلة</h2>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:.9rem;">يُوجّهك النظام تلقائياً لمسارك الصحيح فور إدخال الكود (`MATH1-...` للرياضيات 1، أو `MATH2-...` للرياضيات 2).</p>
+      <div class="grid-2">
+        <div>
+          <label style="font-size:.84rem;font-weight:700;display:block;margin-bottom:5px;">اسمك (للشهادة والتقرير):</label>
+          <input id="inp-name" class="input" type="text" placeholder="مثال: أ. محمد العتيبي" />
+        </div>
+        <div>
+          <label style="font-size:.84rem;font-weight:700;display:block;margin-bottom:5px;">كود التفعيل:</label>
+          <input id="inp-code" class="input" type="text" dir="ltr" placeholder="MATH1-60D-XXXXXX أو MATH2-60D-XXXXXX" />
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <button id="btn-activate" class="btn btn-primary" onclick="activateCode()">تفعيل والدخول للمنصة</button>
+      </div>
+    </div>
+
+    <!-- Pricing -->
+    <div id="sec-pricing" class="card">
+      <h2 id="pricing-heading" style="margin:0 0 6px;font-size:1.15rem;color:var(--navy);">🛒 باقات الاشتراك — مسار الرياضيات 1</h2>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:.88rem;">تسليم رقمي فوري عبر سلة — الكود يفعّل المسار المختار فقط بجميع أدواته ودليله البصري (PDF).</p>
+      <div class="grid-3">
+        <div class="price-card">
+          <div>
+            <span class="badge b-indigo">للمراجعة السريعة</span>
+            <h3 style="margin:8px 0 4px;">باقة المراجعة المركزة (14 يوماً)</h3>
+            <div class="price-num">49 <span style="font-size:.9rem;font-weight:600;">ريال</span></div>
+            <ul style="padding-right:18px;font-size:.86rem;color:#334155;">
+              <li>محاولتان بنموذجين مستقلين</li>
+              <li>بنك الأسئلة العلاجي التكيفي الكامل</li>
+              <li>الدليل البصري والتكتيكي (PDF) بعد المحاولة 1</li>
+            </ul>
+          </div>
+          <a href="#" class="btn btn-outline plan-link-14d" target="_blank" rel="noopener" style="width:100%;margin-top:10px;">اطلب كود الباقة عبر سلة</a>
+        </div>
+        <div class="price-card featured">
+          <div>
+            <span class="badge b-green">الأكثر طلباً لرتبة 70+</span>
+            <h3 style="margin:8px 0 4px;">باقة الجاهزية الكاملة (60 يوماً)</h3>
+            <div class="price-num">89 <span style="font-size:.9rem;font-weight:600;">ريال</span></div>
+            <ul style="padding-right:18px;font-size:.86rem;color:#334155;">
+              <li>5 محاولات تكيفية (60% تركيز على فجواتك)</li>
+              <li>خطة إنقاذ 7/14 يوماً + شهادة جاهزية PDF</li>
+              <li>خزنة الأخطاء + بطاقات ليلة الاختبار + الدليل البصري</li>
+            </ul>
+          </div>
+          <a href="#" class="btn btn-primary plan-link-60d" target="_blank" rel="noopener" style="width:100%;margin-top:10px;">اشترك الآن واستلم الكود فوراً</a>
+        </div>
+        <div class="price-card">
+          <div>
+            <span class="badge b-amber">وفر 22% للمجموعات</span>
+            <h3 style="margin:8px 0 4px;">باقة الزملاء (5 أكواد / 90 يوماً)</h3>
+            <div class="price-num">349 <span style="font-size:.9rem;font-weight:600;">ريال</span></div>
+            <ul style="padding-right:18px;font-size:.86rem;color:#334155;">
+              <li>5 أكواد مستقلة تماماً لصلاحية 90 يوماً</li>
+              <li>5 محاولات + جميع مزايا الجاهزية لكل كود</li>
+              <li>مثالية لمعلمي نفس المدرسة أو القسم</li>
+            </ul>
+          </div>
+          <a href="#" class="btn btn-navy plan-link-group" target="_blank" rel="noopener" style="width:100%;margin-top:10px;">اطلب باقة الزملاء</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Free Quick Keys Preview & MOE Calculator -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h2 style="margin:0;font-size:1.1rem;color:var(--navy);">⚡ مفاتيح المراجعة السريعة للمسار المختار</h2>
+        <input id="qk-search" class="input" style="max-width:260px;padding:7px 12px;" placeholder="ابحث بقانون أو معيار..." oninput="renderQuickKeys()" />
+      </div>
+      <div id="qk-grid" class="grid-2"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:1.1rem;color:var(--navy);">🧮 حاسبة أثر درجة التخصص في المفاضلة (50 / 30 / 10 / 10)</h2>
+      <div class="grid-2">
+        <div>
+          <label style="font-size:.83rem;font-weight:700;">درجة التخصص (50%): <span id="v-spec">75</span></label>
+          <input id="m-spec" type="range" min="40" max="100" value="75" style="width:100%;" oninput="calcMoe()" />
+          <label style="font-size:.83rem;font-weight:700;">التربوي العام (30%): <span id="v-gen">75</span></label>
+          <input id="m-gen" type="range" min="40" max="100" value="75" style="width:100%;" oninput="calcMoe()" />
+        </div>
+        <div>
+          <label style="font-size:.83rem;font-weight:700;">المعدل التراكمي % (10%): <span id="v-gpa">85</span></label>
+          <input id="m-gpa" type="range" min="50" max="100" value="85" style="width:100%;" oninput="calcMoe()" />
+          <label style="font-size:.83rem;font-weight:700;">الأقدمية (10%): <span id="v-sen">60</span></label>
+          <input id="m-sen" type="range" min="0" max="100" value="60" style="width:100%;" oninput="calcMoe()" />
+        </div>
+      </div>
+      <div id="moe-out" style="margin-top:10px;padding:12px;border-radius:12px;background:var(--indigo-soft);font-weight:700;color:var(--navy);"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: FREE MINI-DIAGNOSTIC -->
+  <section id="view-preview" class="hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <strong id="pre-title" style="color:var(--navy);">التشخيص المجاني (10 أسئلة)</strong>
+        <button class="btn btn-sm btn-outline" onclick="showView('landing')">عودة للرئيسية</button>
+      </div>
+      <div id="pre-q-box"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;">
+        <button id="pre-prev" class="btn btn-outline btn-sm" onclick="movePre(-1)">السابق</button>
+        <button id="pre-next" class="btn btn-primary btn-sm" onclick="movePre(1)">التالي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: SUBSCRIBER DASHBOARD -->
+  <section id="view-dashboard" class="hidden">
+    <div class="hero" style="padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <span id="dash-track-badge" class="pill"></span>
+          <h2 id="dash-welcome" style="margin:8px 0 4px;">مرحباً بك</h2>
+          <div id="dash-meta" style="font-size:.86rem;color:#e2e8f0;"></div>
+        </div>
+        <button id="btn-start-exam" class="btn btn-amber" onclick="startProAttempt()">🚀 ابدأ المحاولة المحاكية الآن</button>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card" style="cursor:pointer;" onclick="openVault()">
+        <strong style="color:var(--navy);">🔐 خزنة أخطائي وبطاقات ليلة الاختبار</strong>
+        <p style="margin:6px 0 0;font-size:.84rem;color:var(--muted);">مراجعة فورية لأخطائك ببطاقات قلب تفاعلية (<span id="vault-count">0</span> بطاقة).</p>
+      </div>
+      <div class="card" style="cursor:pointer;" onclick="handlePlaybookDownloadClick()">
+        <strong id="dash-pb-title" style="color:var(--navy);">🔒 الدليل البصري والتكتيكي (PDF)</strong>
+        <p id="dash-pb-sub" style="margin:6px 0 0;font-size:.84rem;color:var(--muted);">يُفتح تلقائياً فور إتمامك المحاولة التشخيصية الأولى.</p>
+      </div>
+      <div class="card" style="cursor:pointer;" onclick="showView('landing')">
+        <strong style="color:var(--navy);">⚡ مفاتيح القوانين وحاسبة المفاضلة</strong>
+        <p style="margin:6px 0 0;font-size:.84rem;color:var(--muted);">عودة سريعة لبطاقات القوانين وحاسبة 50/30/10/10.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px;font-size:1.05rem;color:var(--navy);">📊 سجل محاولاتك وتطور جاهزيتك</h3>
+      <div id="dash-history"></div>
+    </div>
+
+    <div class="card" id="cal-reminder-card" style="margin-top:14px;border-right:4px solid #4338ca;background:#f5f3ff;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0 0 4px;font-size:1.02rem;color:#0f172a;">🔔 تذكيرات المذاكرة التحفيزية في تقويم جوالك</h3>
+          <p style="margin:0;font-size:.83rem;color:#475569;">اختر وقتك المفضل لتصلك إشعارات يومية من تقويم جوالك بعبارات تحفيزية متجددة ورابط الدخول المباشر للمنصة (آيفون / أندرويد / سامسونج — مجاناً).</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:12px;">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:700;color:#334155;">
+          ⏰ الوقت المفضل يومياً
+          <input id="cal-rem-time" type="time" value="20:00" style="padding:8px 10px;border:1.5px solid #c7d2fe;border-radius:10px;background:#fff;font-family:inherit;font-size:.88rem;color:#0f172a;" />
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:700;color:#334155;">
+          📆 مدة خطة التذكير
+          <select id="cal-rem-days" style="padding:8px 10px;border:1.5px solid #c7d2fe;border-radius:10px;background:#fff;font-family:inherit;font-size:.86rem;color:#0f172a;">
+            <option value="7">7 أيام (مراجعة مركزة)</option>
+            <option value="14" selected>14 يوماً (خطة الإنقاذ)</option>
+            <option value="30">30 يوماً (جاهزية كاملة)</option>
+          </select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:700;color:#334155;">
+          🗓️ تكرار الأيام
+          <select id="cal-rem-freq" style="padding:8px 10px;border:1.5px solid #c7d2fe;border-radius:10px;background:#fff;font-family:inherit;font-size:.86rem;color:#0f172a;">
+            <option value="daily" selected>يومياً (كل الأيام)</option>
+            <option value="weekdays">أيام العمل (الأحد – الخميس)</option>
+          </select>
+        </label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" id="btn-cal-ics" class="btn btn-sm" style="background:#4338ca;color:#fff;border:none;padding:9px 14px;border-radius:10px;font-weight:800;cursor:pointer;">📅 أضف لتقويم جوالي (.ics)</button>
+        <button type="button" id="btn-cal-gcal" class="btn btn-outline btn-sm" style="padding:9px 14px;border-radius:10px;font-weight:800;cursor:pointer;">🗓️ إضافة سريعة لتقويم Google</button>
+        <span id="cal-rem-status" style="font-size:.78rem;color:#065f46;font-weight:700;"></span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- VIEW 4: PRO EXAM SIMULATOR -->
+  <section id="view-exam" class="hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+        <strong id="exam-hdr" style="color:var(--navy);">المحاولة #1</strong>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="exam-timer" class="badge b-amber" style="font-size:.9rem;">⏱️ 45:00</span>
+          <button class="btn btn-sm btn-outline" onclick="toggleFlag()">🚩 تمييز</button>
+          <button class="btn btn-sm btn-emerald" onclick="submitProExam()">إنهاء وتصحيح</button>
+        </div>
+      </div>
+      <div id="exam-q-box" style="margin-top:14px;"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;">
+        <button class="btn btn-outline btn-sm" onclick="moveExam(-1)">السابق</button>
+        <button class="btn btn-primary btn-sm" onclick="moveExam(1)">التالي</button>
+      </div>
+      <div id="exam-nav" class="q-nav"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: RESULTS & RESCUE HUB -->
+  <section id="view-results" class="hidden">
+    <div class="card" id="res-summary-card"></div>
+
+    <!-- Unlocked Playbook Box -->
+    <div class="playbook-box">
+      <span class="pill" style="background:rgba(16,185,129,.25);">📘 هدية المشتركين الحصرية — فُتح لك الآن بعد المحاولة الأولى</span>
+      <h3 id="res-pb-heading">الدليل البصري والتكتيكي الشامل (PDF)</h3>
+      <p><strong>توجيه ذهبي:</strong> لا تقرأ الدليل كله — افتح فقط صفحات المعايير الحمراء والصفراء في تقريرك (10 دقائق لكل معيار)، ثم عد فوراً لحل الأسئلة العلاجية الخمسة.</p>
+      <p id="res-pb-pages" style="color:#fde68a;font-weight:700;font-size:.88rem;"></p>
+      <button id="btn-res-download-playbook" class="btn btn-amber" onclick="handlePlaybookDownloadClick()">📘 تحميل الدليل البصري والتكتيكي (PDF)</button>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px;color:var(--navy);">🎯 تحليل المعايير والانتقال للتدريب العلاجي</h3>
+      <div id="res-standards"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px;color:var(--navy);">⏱️ مصفوفة الزمن مقابل الدقة</h3>
+      <div id="res-matrix" class="grid-2"></div>
+    </div>
+
+    <div class="card" style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="downloadRescuePlanPdf(7)">📄 تحميل خطة إنقاذ 7 أيام (PDF)</button>
+      <button class="btn btn-emerald" onclick="downloadCertificatePdf()">🏅 تحميل شهادة الجاهزية (PDF)</button>
+      <button class="btn btn-amber" onclick="downloadViralScorecard()">🎨 بطاقة الإنجاز (صورة للنشر)</button>
+      <button class="btn btn-outline" onclick="openWhatsAppChallenge()">📲 تحدي الزملاء عبر واتساب</button>
+      <button class="btn btn-navy" onclick="showView('dashboard')">عودة للوحة التحكم</button>
+    </div>
+  </section>
+
+  <!-- VIEW 6: REMEDIAL & VAULT -->
+  <section id="view-remedial" class="hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong id="rem-title" style="color:var(--navy);">التدريب العلاجي المركّز</strong>
+        <button class="btn btn-sm btn-outline" onclick="showView('results')">عودة للتقرير</button>
+      </div>
+      <div id="rem-body"></div>
+    </div>
+  </section>
+
+  <section id="view-vault" class="hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong style="color:var(--navy);">🔐 خزنة الأخطاء وبطاقات ليلة الاختبار</strong>
+        <button class="btn btn-sm btn-outline" onclick="showView('dashboard')">عودة للوحة التحكم</button>
+      </div>
+      <div id="vault-body"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(function() {
+  "use strict";
+  var IS_LIVE_BUILD = true;
+  var PUBLIC_TRACKS = {"m1": {"id": "m1", "code_prefix": "MATH1", "name_ar": "الرياضيات 1 (ابتدائي / متوسط)", "short_ar": "رياضيات 1", "badge": "مسار الابتدائي والمتوسط • 11 معياراً (6.3.1 – 6.3.11)", "playbook_file": "math1_pro_tactical_playbook.pdf", "standards": [{"id": "s1", "code": "6.3.1", "title": "معرفة الأعداد والعمليات عليها", "weight": 15, "page": 3}, {"id": "s2", "code": "6.3.2", "title": "الإلمام بمبادئ الجبر والدوال الحقيقية", "weight": 15, "page": 5}, {"id": "s3", "code": "6.3.3", "title": "إتقان المفاهيم الهندسية ونظرياتها", "weight": 13, "page": 7}, {"id": "s4", "code": "6.3.4", "title": "معرفة القياس ووحداته وتطبيقاته", "weight": 10, "page": 9}, {"id": "s5", "code": "6.3.5", "title": "الإلمام بمفاهيم الإحصاء والاحتمالات", "weight": 10, "page": 11}, {"id": "s6", "code": "6.3.6", "title": "معرفة المنطق والاستدلال الرياضي", "weight": 7, "page": 13}, {"id": "s7", "code": "6.3.7", "title": "تطبيق استراتيجيات تعليم الرياضيات", "weight": 8, "page": 15}, {"id": "s8", "code": "6.3.8", "title": "حل المسألة الرياضية واستراتيجياتها", "weight": 6, "page": 17}, {"id": "s9", "code": "6.3.9", "title": "استخدام التواصل الرياضي وتوظيفه", "weight": 5, "page": 19}, {"id": "s10", "code": "6.3.10", "title": "توظيف النمذجة الرياضية وتطبيقاتها", "weight": 6, "page": 21}, {"id": "s11", "code": "6.3.11", "title": "تطبيق الاستدالل الرياضي ومناقشة الحجج", "weight": 5, "page": 23}], "svgs": {"pythagoras": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMjEwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjIxMCI+CiAgPHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyMTAiIHJ4PSIxNCIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjE4MCIgeT0iMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMWI0YiIgZGlyZWN0aW9uPSJydGwiPtmF2KvZhNirINmC2KfYptmFINin2YTYstin2YjZitipIOKAlCDZhti42LHZitipINmB2YrYq9in2LrZiNix2LM8L3RleHQ+CiAgPHBvbHlnb24gcG9pbnRzPSI4NSwxNjUgMjU1LDE2NSA4NSw1NSIgZmlsbD0iI2UwZTdmZiIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxyZWN0IHg9Ijg1IiB5PSIxNDciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI2NiIgeT0iMTE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxZTNhOGEiPjYg2LPZhTwvdGV4dD4KICA8dGV4dCB4PSIxNzAiIHk9IjE4NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMWUzYThhIj44INiz2YU8L3RleHQ+CiAgPHRleHQgeD0iMTkwIiB5PSIxMDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2I0NTMwOSI+2KfZhNmI2KrYsSA9INifPC90ZXh0PgogIDx0ZXh0IHg9IjI5NSIgeT0iOTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNDc1NTY5Ij5jwrIgPSBhwrIgKyBiwrI8L3RleHQ+Cjwvc3ZnPg==", "linear": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMjEwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjIxMCI+CiAgPHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyMTAiIHJ4PSIxNCIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjE4MCIgeT0iMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMWI0YiIgZGlyZWN0aW9uPSJydGwiPtin2YTZhdiz2KrZgtmK2YUg2YHZiiDYp9mE2YXYs9iq2YjZiSDYp9mE2KXYrdiv2KfYq9mKICjYp9mE2YXZitmEINmI2KfZhNmF2YLYt9i5KTwvdGV4dD4KICA8bGluZSB4MT0iNjAiIHkxPSIxNTUiIHgyPSIzMTAiIHkyPSIxNTUiIHN0cm9rZT0iIzY0NzQ4YiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8bGluZSB4MT0iMTIwIiB5MT0iMzUiIHgyPSIxMjAiIHkyPSIxOTAiIHN0cm9rZT0iIzY0NzQ4YiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8bGluZSB4MT0iODAiIHkxPSIxODAiIHgyPSIyNzUiIHkyPSI1MCIgc3Ryb2tlPSIjNGY0NmU1IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIxNTUiIHI9IjQiIGZpbGw9IiMwZjE3MmEiLz4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIxNTMiIHI9IjAiLz4KICA8Y2lyY2xlIGN4PSIxNTUiIGN5PSIxMzAiIHI9IjUiIGZpbGw9IiNkOTc3MDYiLz4KICA8Y2lyY2xlIGN4PSIyNDUiIGN5PSI3MCIgcj0iNSIgZmlsbD0iIzA1OTY2OSIvPgogIDx0ZXh0IHg9IjE2NSIgeT0iMTQ3IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNiNDUzMDkiPigxLCAzKTwvdGV4dD4KICA8dGV4dCB4PSIyNTIiIHk9IjY4IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwNDc4NTciPig0LCA5KTwvdGV4dD4KICA8dGV4dCB4PSIzMDUiIHk9IjE3MCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM0NzU1NjkiPng8L3RleHQ+CiAgPHRleHQgeD0iMTEwIiB5PSI0NSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM0NzU1NjkiPnk8L3RleHQ+Cjwvc3ZnPg==", "circle": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMjEwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjIxMCI+CiAgPHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyMTAiIHJ4PSIxNCIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjE4MCIgeT0iMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMWI0YiIgZGlyZWN0aW9uPSJydGwiPtin2YTYr9in2KbYsdipIOKAlCDZhti12YEg2KfZhNmC2LfYsSDZiNin2YTZhdit2YrYtyDZiNin2YTZhdiz2KfYrdipPC90ZXh0PgogIDxjaXJjbGUgY3g9IjE0NSIgY3k9IjExNSIgcj0iNjIiIGZpbGw9IiNlY2ZkZjUiIHN0cm9rZT0iIzA1OTY2OSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8Y2lyY2xlIGN4PSIxNDUiIGN5PSIxMTUiIHI9IjMuNSIgZmlsbD0iIzBmMTcyYSIvPgogIDxsaW5lIHgxPSIxNDUiIHkxPSIxMTUiIHgyPSIyMDciIHkyPSIxMTUiIHN0cm9rZT0iI2Q5NzcwNiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8dGV4dCB4PSIxNzYiIHk9IjEwNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjYjQ1MzA5Ij5yID0gNyDYs9mFPC90ZXh0PgogIDx0ZXh0IHg9IjI4NSIgeT0iOTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzA2NWY0NiI+QyA9IDLPgHI8L3RleHQ+CiAgPHRleHQgeD0iMjg1IiB5PSIxMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlM2E4YSI+QSA9IM+AcsKyPC90ZXh0PgogIDx0ZXh0IHg9IjI4NSIgeT0iMTQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY0NzQ4YiI+z4Ag4omIIDIyLzc8L3RleHQ+Cjwvc3ZnPg==", "stats": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMjEwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjIxMCI+CiAgPHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyMTAiIHJ4PSIxNCIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjE4MCIgeT0iMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMWI0YiIgZGlyZWN0aW9uPSJydGwiPtiq2YjYstmK2Lkg2K/Ysdis2KfYqiDYt9mE2KfYqCDigJQg2YXZgtin2YrZitizINin2YTZhtiy2LnYqSDYp9mE2YXYsdmD2LLZitipPC90ZXh0PgogIDxsaW5lIHgxPSI1NSIgeTE9IjE2OCIgeDI9IjMxNSIgeTI9IjE2OCIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxyZWN0IHg9Ijc1IiB5PSIxMTgiIHdpZHRoPSIzNiIgaGVpZ2h0PSI1MCIgcng9IjQiIGZpbGw9IiM4MThjZjgiLz4KICA8cmVjdCB4PSIxMzAiIHk9Ijc4IiB3aWR0aD0iMzYiIGhlaWdodD0iOTAiIHJ4PSI0IiBmaWxsPSIjNGY0NmU1Ii8+CiAgPHJlY3QgeD0iMTg1IiB5PSI1NSIgd2lkdGg9IjM2IiBoZWlnaHQ9IjExMyIgcng9IjQiIGZpbGw9IiMwNTk2NjkiLz4KICA8cmVjdCB4PSIyNDAiIHk9Ijk4IiB3aWR0aD0iMzYiIGhlaWdodD0iNzAiIHJ4PSI0IiBmaWxsPSIjODE4Y2Y4Ii8+CiAgPHRleHQgeD0iOTMiIHk9IjE4NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMzMzQxNTUiPjY8L3RleHQ+CiAgPHRleHQgeD0iMTQ4IiB5PSIxODUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmaWxsPSIjMzM0MTU1Ij44PC90ZXh0PgogIDx0ZXh0IHg9IjIwMyIgeT0iMTg1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwNDc4NTciPjEwPC90ZXh0PgogIDx0ZXh0IHg9IjI1OCIgeT0iMTg1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzMzNDE1NSI+MTI8L3RleHQ+CiAgPHRleHQgeD0iMjAzIiB5PSI0OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMDQ3ODU3Ij7Yp9mE2KPZg9ir2LEg2KrZg9ix2KfYsdin2Ys8L3RleHQ+Cjwvc3ZnPg=="}, "quick_keys": [{"std": "6.3.1", "title": "الأعداد وقابلية القسمة والنسبة المئوية", "bullets": ["العلاقة الذهبية: القاسم المشترك الأكبر × المضاعف المشترك الأصغر = حاصل ضرب العددين.", "العدد الأولي له قاسمان فقط؛ العدد 1 ليس أولياً، والعدد 2 هو الأولي الزوجي الوحيد.", "النسبة المئوية للتغير = (الفرق ÷ القيمة الأصلية) × 100% — لا تقسم على القيمة الجديدة!"]}, {"std": "6.3.2", "title": "الجبر والمجموعات والمعادلات والدوال", "bullets": ["في المتباينات: عند الضرب أو القسمة على عدد سالب تُعكس إشارة المتباينة فوراً.", "الفرق بين مربعين: a² − b² = (a − b)(a + b)، ومربع مجموع: (a + b)² = a² + 2ab + b².", "الدالة: كل عنصر في المجال يرتبط بعنصر واحد فقط في المدى (اختبار الخط الرأسي)."]}, {"std": "6.3.3", "title": "الهندسة الإقليدية والمستقيم وفيثاغورس", "bullets": ["ثلاثيات فيثاغورس الشهيرة: (3,4,5) و(5,12,13) و(6,8,10) و(8,15,17).", "مجموع زوايا مضلع محدب ذي n ضلعاً = (n − 2) × 180°.", "مستقيمان متوازيان لهما نفس الميل (m₁ = m₂)، والمتعامدان حاصل ضرب ميليهما (−1)."]}, {"std": "6.3.4", "title": "القياس والتحويلات والحجوم ومقياس الرسم", "bullets": ["عند التحويل من وحدة كبيرة إلى صغيرة نضرب؛ ومن صغيرة إلى كبيرة نقسم.", "تذكر التربيع والتكعيب: 1 م² = 10,000 سم²، و1 م³ = 1,000,000 سم³، و1 لتر = 1,000 سم³.", "حجم المخروط = ⅓ حجم الأسطوانة المشتركة معه في القاعدة والارتفاع."]}, {"std": "6.3.5", "title": "الإحصاء الوصفي والاحتمالات", "bullets": ["المتوسط يتأثر بالقيم المتطرفة، أما الوسيط فهو الأنسب عند وجود قيم متطرفة.", "المنوال هو القيمة الأكثر تكراراً، والمدى = أكبر قيمة − أصغر قيمة.", "احتمال الحادثة المتممة: P(A') = 1 − P(A)، ومجموع احتمالات فضاء العينة = 1."]}, {"std": "6.3.6", "title": "المنطق الرياضي وأدوات الربط", "bullets": ["العبارة الشرطية (p → q) خاطئة في حالة واحدة فقط: (T → F = F).", "العبارة الشرطية تكافئ منطقياً معاكسها الإيجابي (~q → ~p)، ولا تكافئ عكسها (q → p).", "قانون القياس المنطقي: إذا كان (p → q) و(q → r) صحيحتين فإن (p → r) صحيحة."]}, {"std": "6.3.7", "title": "البراعة الرياضية واستراتيجيات التدريس", "bullets": ["مكونات البراعة الرياضية الخمسة (كيلباتريك): الفهم المفاهيمي، الطلاقة الإجرائية، الكفاءة الاستراتيجية، التبرير التكيفي، الرغبة المنتجة.", "بنية المعرفة الرياضية: مفاهيم، تعميمات ونظريات، مهارات وخوارزميات، ومسائل رياضية.", "اليدويات (Manipulatives) جسر بين المحسوس وشبه المحسوس والمجرد (مراحل برونر)."]}, {"std": "6.3.8", "title": "خطوات بوليا واستراتيجيات حل المسألة", "bullets": ["خطوات بوليا الأربع بالترتيب: افهم ← خطّط ← حُلّ ← تحقّق.", "استراتيجيات شائعة: البحث عن نمط، الحل عكسياً، إنشاء جدول، التخمين والتحقق، حل مسألة أبسط.", "أهم خطوة يُغفلها الطلاب هي «التحقق» من معقولية الناتج في سياق المسألة."]}, {"std": "6.3.9", "title": "التواصل الرياضي والتمثيلات المتعددة", "bullets": ["التواصل الرياضي يشمل: القراءة، الكتابة، التحدث، والاستماع بلغة رياضية دقيقة.", "الترجمة بين التمثيلات (لفظي ↔ رمزي ↔ جدولي ↔ بياني) تُعمّق الفهم المفاهيمي.", "دور المعلم طرح أسئلة مفتوحة تطلب التبرير (لماذا؟ كيف عرفت؟) لا الاكتفاء بنعم/لا."]}, {"std": "6.3.10", "title": "النمذجة الرياضية والربط بـ STEM", "bullets": ["النمذجة الرياضية: تحويل موقف حياتي واقعي إلى معادلة أو دالة أو رسم، ثم حله وتفسير النتيجة واقعياً.", "النموذج الرياضي الجيد يُختبر ويُعدّل إذا لم يطابق البيانات الواقعية.", "التكامل مع العلوم والتقنية والهندسة (STEM) يُكسب الرياضيات معنى وظيفياً لدى الطالب."]}, {"std": "6.3.11", "title": "الاستدالل الاستقرائي والاستنتاجي والمثال المضاد", "bullets": ["الاستدالل الاستقرائي: من أمثلة خاصة إلى قاعدة عامة (يولّد تخميناً، وقد يكون خاطئاً).", "الاستدالل الاستنتاجي: من قواعد وحقائق مسلّم بها إلى نتيجة حتمية (يُثبت صحة القاعدة).", "المثال المضاد: مثال واحد فقط يكفي لدحض (إثبات خطأ) أي تخمين عام."]}], "preview": [{"id": "m1_p1", "std": "s1", "indicator": "6.3.1", "text": "إذا كان القاسم المشترك الأكبر لعددين هو 6 والمضاعف المشترك الأصغر لهما هو 72، وكان أحد العددين 18، فما العدد الآخر؟", "options": ["48", "24", "12", "36"], "correct": 1, "feedback": "حاصل ضرب العددين = ق.م.أ × م.م.أ = 6 × 72 = 432؛ إذن العدد الآخر = 432 ÷ 18 = 24."}, {"id": "m1_p2", "std": "s1", "indicator": "6.3.1", "text": "انخفض سعر جهاز من 500 ريال إلى 400 ريال، ما النسبة المئوية للخصم؟", "options": ["15%", "10%", "20%", "25%"], "correct": 2, "feedback": "نسبة الخصم = (100 ÷ 500) × 100% = 20%؛ الفخ الشائع هو القسمة على السعر الجديد 400."}, {"id": "m1_p3", "std": "s2", "indicator": "6.3.2", "text": "ما مجموعة حل المتباينة <span class='math-expr' dir='ltr'>−3x + 5 ≤ 14</span> في مجموعة الأعداد الحقيقية؟", "options": ["<span class='math-expr' dir='ltr'>x ≤ −3</span>", "<span class='math-expr' dir='ltr'>x ≥ 3</span>", "<span class='math-expr' dir='ltr'>x ≤ 3</span>", "<span class='math-expr' dir='ltr'>x ≥ −3</span>"], "correct": 3, "feedback": "بطرح 5 نجد −3x ≤ 9، وعند القسمة على −3 تنعكس إشارة المتباينة لتصبح x ≥ −3."}, {"id": "m1_p4", "std": "s3", "indicator": "6.3.3", "svg": "pythagoras", "text": "في المثلث القائم الموضح في الشكل، إذا كان طولا ضلعي القائمة 6 سم و8 سم، فما طول الوتر؟", "options": ["10 سم", "14 سم", "12 سم", "√28 سم"], "correct": 0, "feedback": "حسب فيثاغورس: c² = 6² + 8² = 36 + 64 = 100، إذن c = 10 سم."}, {"id": "m1_p5", "std": "s3", "indicator": "6.3.3", "svg": "linear", "text": "ما ميل المستقيم المار بالنقطتين <span class='math-expr' dir='ltr'>(1, 3)</span> و <span class='math-expr' dir='ltr'>(4, 9)</span> كما في الرسم؟", "options": ["6", "2", "3", "0.5"], "correct": 1, "feedback": "الميل m = (9 − 3) ÷ (4 − 1) = 6 ÷ 3 = 2."}, {"id": "m1_p6", "std": "s4", "indicator": "6.3.4", "svg": "circle", "text": "دائرة نصف قطرها 7 سم (باعتبار π ≈ 22/7)، ما مساحتها؟", "options": ["308 سم²", "49 سم²", "154 سم²", "44 سم²"], "correct": 2, "feedback": "المساحة A = πr² = (22/7) × 49 = 154 سم²؛ بينما 44 سم هو المحيط."}, {"id": "m1_p7", "std": "s5", "indicator": "6.3.5", "svg": "stats", "text": "للقيم {4, 7, 7, 9, 38}، أي مقاييس النزعة المركزية هو الأنسب لتمثيلها بدقة؟", "options": ["المتوسط الحسابي (13)", "المدى (34)", "الانحراف المعياري", "الوسيط (7)"], "correct": 3, "feedback": "لوجود قيمة متطرفة واضحة (38) تسحب المتوسط لأعلى، يكون الوسيط هو المقياس الأنسب."}, {"id": "m1_p8", "std": "s6", "indicator": "6.3.6", "text": "متى تكون العبارة الشرطية <span class='math-expr' dir='ltr'>(p → q)</span> خاطئة؟", "options": ["عندما تكون p صائبة و q خاطئة", "عندما تكون p خاطئة و q صائبة", "عندما تكون كلتاهما خاطئتين", "عندما تكون كلتاهما صائبتين"], "correct": 0, "feedback": "العبارة الشرطية خاطئة في حالة وحيدة فقط: الفرض صائب والنتيجة خاطئة (T → F = F)."}, {"id": "m1_p9", "std": "s7", "indicator": "6.3.7", "text": "أي من الآتي يُعد أحد مكونات «البراعة الرياضية» الخمسة وفق نموذج كيلباتريك؟", "options": ["السرعة دون دقة", "الطلاقة الإجرائية", "الحفظ الصمّ للقوانين", "التكرار الآلي دون تبرير"], "correct": 1, "feedback": "الطلاقة الإجرائية أحد المكونات الخمسة للبراعة الرياضية إلى جانب الفهم المفاهيمي والكفاءة الاستراتيجية والتبرير التكيفي والرغبة المنتجة."}, {"id": "m1_p10", "std": "s11", "indicator": "6.3.11", "text": "ما المثال المضاد الذي يثبت خطأ التخمين: «كل عدد أولي هو عدد فردي»؟", "options": ["العدد 9", "العدد 3", "العدد 2", "العدد 1"], "correct": 2, "feedback": "العدد 2 أولي وزوجي في آن واحد، لذا هو المثال المضاد الوحيد الذي يدحض التخمين."}]}, "m2": {"id": "m2", "code_prefix": "MATH2", "name_ar": "الرياضيات 2 (ثانوي)", "short_ar": "رياضيات 2", "badge": "مسار المرحلة الثانوية • 12 معياراً (6.4.1 – 6.4.12)", "playbook_file": "math2_pro_tactical_playbook.pdf", "standards": [{"id": "s1", "code": "6.4.1", "title": "الأعداد والعمليات والأعداد المركبة", "weight": 10, "page": 3}, {"id": "s2", "code": "6.4.2", "title": "الجبر والدوال الحقيقية والمصفوفات", "weight": 15, "page": 5}, {"id": "s3", "code": "6.4.3", "title": "الهندسة التحليلية والقطوع والمثلثات", "weight": 14, "page": 7}, {"id": "s4", "code": "6.4.4", "title": "القياس ووحداته وتطبيقاته المتقدمة", "weight": 7, "page": 9}, {"id": "s5", "code": "6.4.5", "title": "الإحصاء والاحتمالات والرياضيات المتقطعة", "weight": 10, "page": 11}, {"id": "s6", "code": "6.4.6", "title": "المنطق والاستدلال الرياضي والبرهان", "weight": 6, "page": 13}, {"id": "s7", "code": "6.4.7", "title": "التفاضل والتكامل وتطبيقاتهما", "weight": 14, "page": 15}, {"id": "s8", "code": "6.4.8", "title": "استراتيجيات تعليم الرياضيات وتعلمها", "weight": 6, "page": 17}, {"id": "s9", "code": "6.4.9", "title": "حل المسألة الرياضية واستراتيجياتها", "weight": 5, "page": 19}, {"id": "s10", "code": "6.4.10", "title": "التواصل الرياضي والتمثيلات المتعددة", "weight": 4, "page": 21}, {"id": "s11", "code": "6.4.11", "title": "النمذجة الرياضية وتطبيقاتها", "weight": 5, "page": 23}, {"id": "s12", "code": "6.4.12", "title": "الاستدالل الرياضي ومناقشة الحجج", "weight": 4, "page": 25}], "svgs": {"unit_circle": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMjEwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjIxMCI+CiAgPHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyMTAiIHJ4PSIxNCIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjE4MCIgeT0iMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMWI0YiIgZGlyZWN0aW9uPSJydGwiPtiv2KfYptix2Kkg2KfZhNmI2K3Yr9ipINmI2KfZhNiy2YjYp9mK2Kcg2KfZhNmF2LHYrNi52YrYqSAoQVNUQyk8L3RleHQ+CiAgPGNpcmNsZSBjeD0iMTQ1IiBjeT0iMTE4IiByPSI2NCIgZmlsbD0iI2VlZjJmZiIgc3Ryb2tlPSIjNDMzOGNhIiBzdHJva2Utd2lkdGg9IjIuMiIvPgogIDxsaW5lIHgxPSI2NSIgeTE9IjExOCIgeDI9IjIyNSIgeTI9IjExOCIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjEuMyIvPgogIDxsaW5lIHgxPSIxNDUiIHkxPSI0MiIgeDI9IjE0NSIgeTI9IjE5NCIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjEuMyIvPgogIDxsaW5lIHgxPSIxNDUiIHkxPSIxMTgiIHgyPSIyMDAiIHkyPSI4NiIgc3Ryb2tlPSIjZDk3NzA2IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxjaXJjbGUgY3g9IjIwMCIgY3k9Ijg2IiByPSI0IiBmaWxsPSIjZDk3NzA2Ii8+CiAgPHRleHQgeD0iMjA4IiB5PSI4MiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjYjQ1MzA5Ij4oY29zIM64LCBzaW4gzrgpPC90ZXh0PgogIDx0ZXh0IHg9IjE3MiIgeT0iOTUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmaWxsPSIjMDQ3ODU3IiBmb250LXdlaWdodD0iYm9sZCI+SSAoKywrKTwvdGV4dD4KICA8dGV4dCB4PSI5NSIgeT0iOTUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmaWxsPSIjNDc1NTY5Ij5JSSAo4oiSLCspPC90ZXh0PgogIDx0ZXh0IHg9Ijk1IiB5PSIxNTAiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmaWxsPSIjNDc1NTY5Ij5JSUkgKOKIkiziiJIpPC90ZXh0PgogIDx0ZXh0IHg9IjE3MiIgeT0iMTUwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzQ3NTU2OSI+SVYgKCss4oiSKTwvdGV4dD4KICA8dGV4dCB4PSIyOTAiIHk9IjEwOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMzczMGEzIj5zaW7Css64ICsgY29zwrLOuCA9IDE8L3RleHQ+CiAgPHRleHQgeD0iMjkwIiB5PSIxMzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmaWxsPSIjNDc1NTY5Ij4xODDCsCA9IM+AIHJhZDwvdGV4dD4KPC9zdmc+", "calculus": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMjEwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjIxMCI+CiAgPHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyMTAiIHJ4PSIxNCIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjE4MCIgeT0iMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMWI0YiIgZGlyZWN0aW9uPSJydGwiPtin2YTZhdi02KrZgtipICjZhdmK2YQg2KfZhNmF2YXYp9izKSDZiNin2YTYqtmD2KfZhdmEICjYp9mE2YXYs9in2K3YqSDYqtit2Kog2KfZhNmF2YbYrdmG2YkpPC90ZXh0PgogIDxsaW5lIHgxPSI0NSIgeTE9IjE2OCIgeDI9IjMyMCIgeTI9IjE2OCIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxsaW5lIHgxPSI3NSIgeTE9IjM1IiB4Mj0iNzUiIHkyPSIxODgiIHN0cm9rZT0iIzY0NzQ4YiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8cGF0aCBkPSJNIDExMCAxNjggTCAxMTAgMTQwIFEgMTcwIDExNSAyMzAgNTggTCAyMzAgMTY4IFoiIGZpbGw9IiNhN2YzZDAiIG9wYWNpdHk9IjAuNTUiLz4KICA8cGF0aCBkPSJNIDc1IDE2OCBRIDE2NSAxNTUgMjY1IDQyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwZjc2NmUiIHN0cm9rZS13aWR0aD0iMi44Ii8+CiAgPGxpbmUgeDE9IjEzNSIgeTE9IjE1OCIgeDI9IjI2NSIgeTI9IjYyIiBzdHJva2U9IiNkOTc3MDYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSwzIi8+CiAgPGNpcmNsZSBjeD0iMTk1IiBjeT0iMTEzIiByPSI0LjUiIGZpbGw9IiNkOTc3MDYiLz4KICA8dGV4dCB4PSIxNzIiIHk9IjE1MiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMDY1ZjQ2Ij7iiKsgZih4KWR4PC90ZXh0PgogIDx0ZXh0IHg9IjIzNSIgeT0iMTAyIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNiNDUzMDkiPtin2YTZhdmF2KfYsyBmJyh4KTwvdGV4dD4KPC9zdmc+", "normal": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMjEwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjIxMCI+CiAgPHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyMTAiIHJ4PSIxNCIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjE4MCIgeT0iMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMWI0YiIgZGlyZWN0aW9uPSJydGwiPtin2YTYqtmI2LLZiti5INin2YTYt9io2YrYudmKIOKAlCDYp9mE2YLYp9i52K/YqSDYp9mE2KrYrNix2YrYqNmK2KkgKDY4LTk1LTk5LjclKTwvdGV4dD4KICA8bGluZSB4MT0iMzUiIHkxPSIxNjIiIHgyPSIzMjUiIHkyPSIxNjIiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8cGF0aCBkPSJNIDQ1IDE2MiBDIDk1IDE2MiwgMTI1IDQ4LCAxODAgNDggQyAyMzUgNDgsIDI2NSAxNjIsIDMxNSAxNjIiIGZpbGw9IiNlMGU3ZmYiIHN0cm9rZT0iIzQzMzhjYSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8bGluZSB4MT0iMTgwIiB5MT0iNDgiIHgyPSIxODAiIHkyPSIxNjIiIHN0cm9rZT0iIzFlMWI0YiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjQsMyIvPgogIDxsaW5lIHgxPSIxMzUiIHkxPSI4OCIgeDI9IjEzNSIgeTI9IjE2MiIgc3Ryb2tlPSIjMDU5NjY5IiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWRhc2hhcnJheT0iMywzIi8+CiAgPGxpbmUgeDE9IjIyNSIgeTE9Ijg4IiB4Mj0iMjI1IiB5Mj0iMTYyIiBzdHJva2U9IiMwNTk2NjkiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtZGFzaGFycmF5PSIzLDMiLz4KICA8dGV4dCB4PSIxODAiIHk9IjE3OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMWUxYjRiIj7OvDwvdGV4dD4KICA8dGV4dCB4PSIxMzUiIHk9IjE3OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiMwNDc4NTciPs684oiSz4M8L3RleHQ+CiAgPHRleHQgeD0iMjI1IiB5PSIxNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIiBmaWxsPSIjMDQ3ODU3Ij7OvCvPgzwvdGV4dD4KICA8dGV4dCB4PSIxNTciIHk9IjEyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMzczMGEzIj4zNCU8L3RleHQ+CiAgPHRleHQgeD0iMjAzIiB5PSIxMjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzM3MzBhMyI+MzQlPC90ZXh0Pgo8L3N2Zz4=", "conic": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMjEwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjIxMCI+CiAgPHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyMTAiIHJ4PSIxNCIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjE4MCIgeT0iMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMWI0YiIgZGlyZWN0aW9uPSJydGwiPtin2YTZgti32Lkg2KfZhNmF2YPYp9mB2KYg4oCUINin2YTYsdij2LMg2YjYp9mE2KjYpNix2Kkg2YjYp9mE2K/ZhNmK2YQ8L3RleHQ+CiAgPGxpbmUgeDE9IjU1IiB5MT0iMTU4IiB4Mj0iMzEwIiB5Mj0iMTU4IiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtZGFzaGFycmF5PSI2LDMiLz4KICA8cGF0aCBkPSJNIDEwNSA1NSBRIDE4MCAyMDUgMjU1IDU1IiBmaWxsPSJub25lIiBzdHJva2U9IiM0MzM4Y2EiIHN0cm9rZS13aWR0aD0iMi44Ii8+CiAgPGNpcmNsZSBjeD0iMTgwIiBjeT0iMTMwIiByPSI0IiBmaWxsPSIjMGYxNzJhIi8+CiAgPGNpcmNsZSBjeD0iMTgwIiBjeT0iOTYiIHI9IjQuNSIgZmlsbD0iIzA1OTY2OSIvPgogIDx0ZXh0IHg9IjE5MiIgeT0iOTkiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzA0Nzg1NyI+2KfZhNio2KTYsdipIEYoaCwgaytjKTwvdGV4dD4KICA8dGV4dCB4PSIxOTIiIHk9IjEzNSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMWUxYjRiIj7Yp9mE2LHYo9izIChoLCBrKTwvdGV4dD4KICA8dGV4dCB4PSIyNjAiIHk9IjE3NSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZGMyNjI2Ij7Yp9mE2K/ZhNmK2YQgeSA9IGsg4oiSIGM8L3RleHQ+Cjwvc3ZnPg=="}, "quick_keys": [{"std": "6.4.1", "title": "الأعداد المركبة وقوى i ونظرية ديموافر", "bullets": ["قوى i تتكرر كل 4: i¹ = i ، i² = −1 ، i³ = −i ، i⁴ = 1 (اقسم الأس على 4 وخذ الباقي).", "مقياس العدد المركب z = a + bi هو |z| = √(a² + b²)، والمرافق هو a − bi.", "نظرية ديموافر: [r(cos θ + i sin θ)]ⁿ = rⁿ(cos nθ + i sin nθ)."]}, {"std": "6.4.2", "title": "الدوال اللوغاريتمية والمصفوفات والمتسلسلات", "bullets": ["شروط المجال: المقام ≠ 0، ما تحت الجذر الزوجي ≥ 0، وما داخل اللوغاريتم > 0.", "محددة المصفوفة 2×2: det = ad − bc، وليس لها نظير ضربي إذا كان det = 0.", "مجموع المتسلسلة الهندسية اللانهائية التقاربية (|r| < 1): S = a₁ / (1 − r)."]}, {"std": "6.4.3", "title": "القطوع المخروطية والمثلثات والمتجهات", "bullets": ["المميز B² − 4AC: أقل من 0 (ناقص/دائرة)، يساوي 0 (مكافئ)، أكبر من 0 (زائد).", "المتجهان u و v متعامدان إذا وفقط إذا كان ضربهما القياسي u · v = 0.", "متطابقة فيثاغورس المثلثية: sin²θ + cos²θ = 1، و sin 2θ = 2 sin θ cos θ."]}, {"std": "6.4.4", "title": "الراديان والقطاع الدائري ونسب الحجوم", "bullets": ["التحويل: للراديان نضرب في (π/180)، وللدرجات نضرب في (180/π).", "طول القوس s = rθ، ومساحة القطاع الدائري A = ½ r²θ (حيث θ بالراديان حصراً!).", "إذا كانت نسبة التشابه k فإن نسبة المساحة k² ونسبة الحجم k³."]}, {"std": "6.4.5", "title": "التباديل والتوافيق والتوزيع الطبيعي", "bullets": ["الترتيب مهم ← تباديل nPr = n!/(n−r)! ؛ الترتيب غير مهم ← توافيق nCr = n!/[r!(n−r)!].", "الاحتمال الشرطي: P(A|B) = P(A ∩ B) / P(B).", "في التوزيع الطبيعي: 68% ضمن μ±σ، و95% ضمن μ±2σ، و99.7% ضمن μ±3σ."]}, {"std": "6.4.6", "title": "البرهان بالاستقراء الرياضي والمنطق", "bullets": ["خطوات الاستقراء الرياضي: (1) إثبات صحة العبارة عند n=1، (2) فرض صحتها عند n=k، (3) إثباتها عند n=k+1.", "البرهان بالتناقض يفترض نفي المطلوب حتى يظهر تعارض مع معطى أو مسلّمة.", "العبارة الشرطية تكافئ معاكسها الإيجابي (~q → ~p) دائماً."]}, {"std": "6.4.7", "title": "النهايات والاشتقاق والتكامل (قلب الرياضيات 2)", "bullets": ["عند تعويض النهاية وظهور 0/0: نحلّل ونختصر، أو نضرب بالمرافق، أو نطبق لوبيتال.", "قاعدة القوة: مشتقة xⁿ هي n·xⁿ⁻¹، وتكامل xⁿ هو xⁿ⁺¹/(n+1) + C (حيث n ≠ −1).", "النظرية الأساسية للتفاضل والتكامل: ∫ₐᵇ f(x)dx = F(b) − F(a)."]}, {"std": "6.4.8", "title": "تعليم الرياضيات الثانوية ونظريات التعلم", "bullets": ["نظرية فان هيل (Van Hiele) للتفكير الهندسي: (0) التصور ← (1) التحليل ← (2) الاستنتاج غير الرسمي ← (3) الاستنتاج الرسمي ← (4) الدقة.", "توظيف التقنية (GeoGebra / Desmos) في الثانوي يربط المعادلات بالمنحنيات ديناميكياً.", "البراعة الرياضية تجمع الفهم المفاهيمي والطلاقة الإجرائية والتبرير التكيفي."]}, {"std": "6.4.9", "title": "استراتيجيات حل المسألة الرياضية المتقدمة", "bullets": ["قاعدة الجولتين في الاختبار: حل السريع والمتوسط أولاً، وعلّم المستهلك للوقت للعودة في الجولة الثانية.", "تطبيق خطوات بوليا (افهم ← خطّط ← حُلّ ← تحقّق) يمنع الوقوع في مشتتات نصف الإجابة.", "اختيار الاستراتيجية المثلى (حالة خاصة، رسم بياني، حل عكسي) يختصر زمن الحل للنصف."]}, {"std": "6.4.10", "title": "التواصل الرياضي الدقيق والتمثيلات", "bullets": ["الترجمة الدقيقة بين التمثيل الجبري والبياني والعددي واللفظي للدالة والمشتقة.", "التمييز اللغوي الدقيق بين: الدالة المتصلة والقابلة للاشتقاق (كل قابلة للاشتقاق متصلة والعكس غير صحيح دائماً).", "طرح أسئلة سابرة تطلب التبرير الرياضي يرفع عمق الحوار الصفي."]}, {"std": "6.4.11", "title": "النمذجة الرياضية بالدوال والتفاضل", "bullets": ["النمو والاضمحلال الأسي: A(t) = A₀·eᵏᵗ (النمو k>0 والاضمحلال k<0).", "مسائل القيم العظمى والصغرى (التحسين Optimization): نصوغ دالة الهدف ثم نشتق ونساوي بالصفر.", "المشتقة الأولى تمثل معدل التغير اللحظي (السرعة)، والثانية تمثل التسارع."]}, {"std": "6.4.12", "title": "الاستدالل الرياضي ونقد البراهين", "bullets": ["مثال مضاد واحد يكفي لإبطال أي عبارة مسوّرة كلياً (مثل f(x)=|x| متصلة عند 0 لكنها غير قابلة للاشتقاق).", "التمييز بين الشرط اللازم والشرط الكافي في النظريات الرياضية.", "التحقق من شروط النظرية (كالاتصال على [a,b] في القيمة المتوسطة) قبل تطبيقها."]}], "preview": [{"id": "m2_p1", "std": "s1", "indicator": "6.4.1", "text": "ما قيمة <span class='math-expr' dir='ltr'>i²⁷</span> حيث <span class='math-expr' dir='ltr'>i = √−1</span>؟", "options": ["−1", "−i", "i", "1"], "correct": 1, "feedback": "باقِي قسمة 27 على 4 هو 3؛ إذن i²⁷ = i³ = −i."}, {"id": "m2_p2", "std": "s2", "indicator": "6.4.2", "text": "ما قيمة <span class='math-expr' dir='ltr'>log₂(32)</span>؟", "options": ["6", "16", "5", "4"], "correct": 2, "feedback": "لأن 2⁵ = 32 فإن log₂(32) = 5."}, {"id": "m2_p3", "std": "s2", "indicator": "6.4.2", "text": "ما محددة المصفوفة <span class='math-expr' dir='ltr'>[[3, 4], [2, 5]]</span>؟", "options": ["23", "−7", "15", "7"], "correct": 3, "feedback": "det = (3×5) − (4×2) = 15 − 8 = 7."}, {"id": "m2_p4", "std": "s3", "indicator": "6.4.3", "svg": "unit_circle", "text": "إذا كان <span class='math-expr' dir='ltr'>sin θ = 3/5</span> والزاوية θ في الربع الثاني، فما قيمة <span class='math-expr' dir='ltr'>cos θ</span>؟", "options": ["−4/5", "4/5", "−3/4", "3/4"], "correct": 0, "feedback": "cos²θ = 1 − 9/25 = 16/25، وبما أن θ في الربع الثاني فجيب التمام سالب: cos θ = −4/5."}, {"id": "m2_p5", "std": "s3", "indicator": "6.4.3", "svg": "conic", "text": "ما إحداثيا رأس القطع المكافئ <span class='math-expr' dir='ltr'>(x − 3)² = 8(y + 2)</span>؟", "options": ["(−3, −2)", "(3, −2)", "(−3, 2)", "(3, 2)"], "correct": 1, "feedback": "بالمقارنة مع (x − h)² = 4c(y − k) نجد الرأس (h, k) = (3, −2)."}, {"id": "m2_p6", "std": "s4", "indicator": "6.4.4", "text": "ما قياس الزاوية <span class='math-expr' dir='ltr'>120°</span> بالراديان؟", "options": ["π/3", "5π/6", "2π/3", "3π/4"], "correct": 2, "feedback": "120 × (π / 180) = 2π/3 راديان."}, {"id": "m2_p7", "std": "s5", "indicator": "6.4.5", "svg": "normal", "text": "في توزيع طبيعي متوسطه μ = 70 وانحرافه المعياري σ = 5، ما النسبة المئوية للبيانات المحصورة بين 65 و 75؟", "options": ["95%", "34%", "99.7%", "68%"], "correct": 3, "feedback": "الفترة [65, 75] هي [μ − σ , μ + σ] وتضم 68% من البيانات حسب القاعدة التجريبية."}, {"id": "m2_p8", "std": "s7", "indicator": "6.4.7", "svg": "calculus", "text": "ما قيمة النهاية <span class='math-expr' dir='ltr'>lim(x→2) (x² − 4)/(x − 2)</span>؟", "options": ["4", "0", "2", "غير موجودة"], "correct": 0, "feedback": "بالتحليل: (x−2)(x+2)/(x−2) = x + 2؛ بالتعويض عند x=2 نحصل على 4."}, {"id": "m2_p9", "std": "s7", "indicator": "6.4.7", "text": "ما قيمة التكامل المحدود <span class='math-expr' dir='ltr'>∫₀² (3x² + 2) dx</span>؟", "options": ["14", "12", "8", "10"], "correct": 1, "feedback": "الدالة الأصلية [x³ + 2x] من 0 إلى 2 = (8 + 4) − 0 = 12."}, {"id": "m2_p10", "std": "s8", "indicator": "6.4.8", "text": "في نموذج «فان هيل» لتطور التفكير الهندسي، أي مستوى يتمكن فيه الطالب من كتابة البراهين الهندسية الرسمية انطلاقاً من المسلّمات؟", "options": ["التحليل (المستوى 1)", "الاستنتاج غير الرسمي (المستوى 2)", "الاستنتاج الرسمي (المستوى 3)", "التصور البصري (المستوى 0)"], "correct": 2, "feedback": "المستوى الثالث في فان هيل (الاستنتاج الرسمي) يبني فيه الطالب البراهين داخل نظام مسلّماتي."}]}};
+  var SANDBOX_BANK = null;
+
+  var CONFIG = {
+    API_URL: "https://script.google.com/macros/s/AKfycby9nEauBhNZFyzU6MLXCPrv3kLyJ-J1VSoz1odmwcjdvIpVyGO6Ln4fsTYnNOqKpya20A/exec",
+    SITE_BASE_URL: "https://abuazoooz2009-ai.github.io/math-pro/",
+    STORE_URL: "https://salla.sa/c.s.d",
+    PLANS: {
+      m1: {
+        p14: "https://salla.sa/c.s.d",
+        p60: "https://salla.sa/c.s.d",
+        pgroup: "https://salla.sa/c.s.d"
+      },
+      m2: {
+        p14: "https://salla.sa/c.s.d",
+        p60: "https://salla.sa/c.s.d",
+        pgroup: "https://salla.sa/c.s.d"
+      }
+    }
+  };
+
+  var state = {
+    track: "m1",
+    session: null,
+    preIdx: 0,
+    preAns: {},
+    examQs: [],
+    examRem: {},
+    examIdx: 0,
+    examAns: {},
+    examFlags: {},
+    examStrikes: {},
+    examTimes: {},
+    qEnteredAt: 0,
+    examStartedAt: 0,
+    timerId: null,
+    lastResult: null,
+    vaultIdx: 0,
+    vaultFlipped: false
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s || "").replace(/[&<>"']/g, function(c) { return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
+  function curTrack() { return PUBLIC_TRACKS[state.track]; }
+
+  var toastTimer = null;
+  function toast(msg, ms) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { el.classList.add("hidden"); }, ms || 3200);
+  }
+
+  function showView(name) {
+    ["landing","preview","dashboard","exam","results","remedial","vault"].forEach(function(v) {
+      var el = $("view-" + v);
+      if (el) el.classList.toggle("hidden", v !== name);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  window.goToActivate = function() { showView("landing"); scrollToEl("sec-activate"); };
+
+  window.scrollToEl = function(id) {
+    var el = $(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
+  window.selectTrack = function(tid) {
+    if (!PUBLIC_TRACKS[tid]) return;
+    state.track = tid;
+    $("sw-m1").classList.toggle("active", tid === "m1");
+    $("sw-m2").classList.toggle("active", tid === "m2");
+    var tr = curTrack();
+    $("hdr-track-pill").textContent = (tid === "m1" ? "📐 " : "∫ ") + tr.name_ar;
+    $("land-std-title").textContent = "خريطة معايير " + tr.name_ar;
+    $("land-std-badge").textContent = tr.badge;
+    $("pricing-heading").textContent = "🛒 باقات الاشتراك — " + tr.name_ar;
+
+    var pl = CONFIG.PLANS[tid] || CONFIG.PLANS.m1;
+    document.querySelectorAll(".plan-link-14d").forEach(function(a) { a.href = pl.p14 || CONFIG.STORE_URL; });
+    document.querySelectorAll(".plan-link-60d").forEach(function(a) { a.href = pl.p60 || CONFIG.STORE_URL; });
+    document.querySelectorAll(".plan-link-group").forEach(function(a) { a.href = pl.pgroup || CONFIG.STORE_URL; });
+
+    var html = "";
+    tr.standards.forEach(function(s) {
+      html += '<div style="padding:12px;border:1px solid var(--border);border-radius:12px;background:#f8fafc;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
+        '<span class="badge b-indigo">' + esc(s.code) + '</span>' +
+        '<span style="font-size:.78rem;font-weight:700;color:var(--emerald);">الوزن ' + s.weight + '%</span></div>' +
+        '<div style="font-size:.88rem;font-weight:700;color:var(--navy);">' + esc(s.title) + '</div></div>';
+    });
+    $("land-std-grid").innerHTML = html;
+    renderQuickKeys();
+  };
+
+  window.renderQuickKeys = function() {
+    var tr = curTrack();
+    var q = ($("qk-search").value || "").trim().toLowerCase();
+    var html = "";
+    tr.quick_keys.forEach(function(k) {
+      var hay = (k.std + " " + k.title + " " + k.bullets.join(" ")).toLowerCase();
+      if (q && hay.indexOf(q) === -1) return;
+      html += '<div class="qk-card"><h4><span class="badge b-indigo">' + esc(k.std) + '</span> ' + esc(k.title) + '</h4><ul>' +
+        k.bullets.map(function(b) { return '<li>' + esc(b) + '</li>'; }).join("") + '</ul></div>';
+    });
+    $("qk-grid").innerHTML = html || '<p style="color:var(--muted);">لا توجد نتائج مطابقة.</p>';
+  };
+
+  window.calcMoe = function() {
+    var s = +$("m-spec").value, g = +$("m-gen").value, gpa = +$("m-gpa").value, sen = +$("m-sen").value;
+    $("v-spec").textContent = s; $("v-gen").textContent = g; $("v-gpa").textContent = gpa; $("v-sen").textContent = sen;
+    var total = (s * 0.5 + g * 0.3 + gpa * 0.1 + sen * 0.1).toFixed(2);
+    var plus10 = ((Math.min(100, s + 10) * 0.5) + g * 0.3 + gpa * 0.1 + sen * 0.1).toFixed(2);
+    $("moe-out").innerHTML = "نقاط المفاضلة الحالية: <strong>" + total + " / 100</strong> • رفع درجة الرياضيات (+10 درجات) يرفع مجموعك فوراً إلى <strong>" + plus10 + "</strong>!";
+  };
+
+  // FREE PREVIEW
+  window.startFreePreview = function() {
+    state.preIdx = 0;
+    state.preAns = {};
+    $("pre-title").textContent = "التشخيص المجاني (10 أسئلة) — " + curTrack().name_ar;
+    showView("preview");
+    renderPreviewQ();
+  };
+
+  function renderPreviewQ() {
+    var tr = curTrack();
+    var qs = tr.preview;
+    if (state.preIdx >= qs.length) {
+      var right = 0;
+      var missedStds = {};
+      qs.forEach(function(q, i) {
+        if (state.preAns[i] === q.correct) right++;
+        else missedStds[q.std] = true;
+      });
+      var pct = Math.round((right / qs.length) * 100);
+      var pl = CONFIG.PLANS[state.track];
+      var gapCards = "";
+      tr.standards.forEach(function(s) {
+        if (missedStds[s.id]) {
+          gapCards += '<div style="text-align:right;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #e2e8f0;border-right:4px solid #dc2626;margin-bottom:10px;">' +
+            '<div style="font-weight:800;color:#0f172a;font-size:.92rem;">⚠️ معيار ' + esc(s.code) + ': ' + esc(s.title) + '</div>' +
+            '<div style="font-size:.82rem;color:#475569;margin-top:4px;">يحتاج 5 أسئلة علاجية تكيفية + مراجعة صفحته (ص ' + s.page + ') في الدليل البصري لإغلاق الفجوة</div></div>';
+        }
+      });
+      if (!gapCards) {
+        gapCards = '<div style="padding:12px;border-radius:12px;background:#ecfdf5;color:#065f46;font-weight:700;margin-bottom:12px;">🌟 أداء رائع! اختبر جاهزيتك الكاملة الآن على 3 نماذج قياس مستقلة لضمان رتبة الخبير 80+.</div>';
+      }
+      $("pre-q-box").innerHTML =
+        '<div style="text-align:center;padding:8px 4px;">' +
+        '<span class="badge b-indigo">' + esc(tr.name_ar) + '</span>' +
+        '<div style="font-size:2.6rem;font-weight:900;color:var(--indigo);margin:6px 0 2px;">' + pct + '%</div>' +
+        '<p style="font-weight:700;margin:0 0 14px;">أجبت على ' + right + ' من ' + qs.length + ' في التشخيص السريع</p>' +
+        gapCards +
+        '<p style="color:var(--muted);font-size:.88rem;margin:14px 0;">افتح الآن خطة إغلاق الفجوات الكاملة: 3 نماذج مستقلة + مصفوفة الزمن والدقة + خطة إنقاذ PDF + بنك الأسئلة العلاجي + الدليل البصري والتكتيكي.</p>' +
+        '<div style="display:flex;flex-direction:column;gap:10px;max-width:360px;margin:0 auto;">' +
+        '<a href="' + esc(pl.p60 || CONFIG.STORE_URL) + '" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">🚀 افتح خطة إغلاق الفجوة الآن عبر سلة</a>' +
+        '<button class="btn btn-emerald" style="width:100%;" onclick="openPreviewWhatsAppChallenge(' + pct + ')">⚔️ تحدَّ زميل تخصصك على واتساب</button>' +
+        '<button class="btn btn-outline" style="width:100%;" onclick="goToActivate()">🔑 لدي كود تفعيل</button>' +
+        '<button class="btn btn-sm btn-outline" style="width:100%;border:none;color:var(--muted);" onclick="startFreePreview()">↻ إعادة التشخيص المجاني</button>' +
+        '</div></div>';
+      $("pre-prev").classList.add("hidden");
+      $("pre-next").classList.add("hidden");
+      return;
+    }
+    $("pre-prev").classList.remove("hidden");
+    $("pre-next").classList.remove("hidden");
+    var q = qs[state.preIdx];
+    var chosen = state.preAns[state.preIdx];
+    var svgHtml = (q.svg && tr.svgs[q.svg]) ? '<div class="svg-frame"><img src="' + tr.svgs[q.svg] + '" alt="رسم توضيحي" /></div>' : '';
+    var optsHtml = q.options.map(function(o, oi) {
+      var cls = "opt-btn";
+      if (chosen !== undefined) {
+        if (oi === q.correct) cls += " correct";
+        else if (oi === chosen) cls += " wrong";
+      }
+      return '<button class="' + cls + '" onclick="pickPre(' + oi + ')"><span>' + o + '</span></button>';
+    }).join("");
+    var fb = chosen !== undefined ? '<div style="margin-top:10px;padding:11px;border-radius:11px;background:#eef2ff;font-size:.88rem;color:#1e1b4b;"><strong>التبرير:</strong> ' + esc(q.feedback) + '</div>' : '';
+    $("pre-q-box").innerHTML =
+      '<div style="font-size:.82rem;color:var(--muted);margin-bottom:6px;">سؤال ' + (state.preIdx + 1) + ' من ' + qs.length + ' • المعيار ' + esc(q.indicator) + '</div>' +
+      '<div style="font-size:1.02rem;font-weight:700;margin-bottom:10px;">' + q.text + '</div>' + svgHtml + optsHtml + fb;
+    $("pre-next").textContent = (state.preIdx === qs.length - 1) ? "عرض النتيجة" : "التالي";
+  }
+
+  window.pickPre = function(oi) {
+    if (state.preAns[state.preIdx] !== undefined) return;
+    state.preAns[state.preIdx] = oi;
+    renderPreviewQ();
+  };
+  window.movePre = function(d) {
+    state.preIdx = Math.max(0, state.preIdx + d);
+    renderPreviewQ();
+  };
+
+  // API LAYER (22s timeout)
+  function callApi(payload) {
+    var ctrl = new AbortController();
+    var tid = setTimeout(function() { ctrl.abort(); }, 22000);
+    return fetch(CONFIG.API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    }).then(function(r) {
+      clearTimeout(tid);
+      return r.text();
+    }).then(function(txt) {
+      try { return JSON.parse(txt); } catch (e) { return { ok: false, error: "استجابة غير صالحة من الخادم." }; }
+    }).catch(function(err) {
+      clearTimeout(tid);
+      return { ok: false, error: err.name === "AbortError" ? "انتهت مهلة الاتصال بالخادم، حاول مجدداً." : "تعذر الاتصال بالخادم." };
+    });
+  }
+
+  // DEMO MODE (Preview build only)
+  window.enterDemo = function(tid) {
+    if (IS_LIVE_BUILD || !SANDBOX_BANK) return;
+    selectTrack(tid);
+    var tr = PUBLIC_TRACKS[tid];
+    state.session = {
+      demo: true,
+      code: tr.code_prefix + "-DEMO-VIP",
+      track: tid,
+      name: "مشترك تجريبي",
+      plan: "60D",
+      maxAttempts: 5,
+      usedAttempts: 0
+    };
+    openDashboard();
+    toast("✅ دخلت بوضع المعاينة لمسار " + tr.name_ar);
+  };
+
+  window.activateCode = function() {
+    var name = ($("inp-name").value || "").trim() || "متدرب";
+    var code = ($("inp-code").value || "").trim().toUpperCase();
+    if (!code) { toast("يرجى إدخال كود التفعيل أولاً."); return; }
+    if (!IS_LIVE_BUILD && SANDBOX_BANK && code.indexOf("DEMO") !== -1) {
+      enterDemo(code.indexOf("MATH2") === 0 ? "m2" : "m1");
+      return;
+    }
+    if (CONFIG.API_URL.indexOf("http") !== 0) {
+      toast("⚠️ لم يُربط رابط Google Apps Script بعد.");
+      return;
+    }
+    $("btn-activate").disabled = true;
+    $("btn-activate").textContent = "جاري التحقق...";
+    callApi({ action: "activate", code: code, name: name }).then(function(res) {
+      $("btn-activate").disabled = false;
+      $("btn-activate").textContent = "تفعيل والدخول للمنصة";
+      if (!res.ok) { toast(res.error || "تعذر التفعيل."); return; }
+      selectTrack(res.track);
+      state.session = {
+        demo: false,
+        code: res.code,
+        track: res.track,
+        name: res.subscriberName || name,
+        plan: res.plan,
+        maxAttempts: res.maxAttempts,
+        usedAttempts: res.usedAttempts
+      };
+      openDashboard();
+      toast("✅ تم تفعيل مسار " + PUBLIC_TRACKS[res.track].name_ar + " بنجاح!");
+    });
+  };
+
+  window.logoutSub = function() {
+    state.session = null;
+    $("btn-logout").classList.add("hidden");
+    showView("landing");
+  };
+
+  function historyKey() { return "mathpro_hist_" + state.session.track + "_" + state.session.code; }
+  function vaultKey() { return "mathpro_vault_" + state.session.track + "_" + state.session.code; }
+  function loadHistory() { try { return JSON.parse(localStorage.getItem(historyKey()) || "[]"); } catch (e) { return []; } }
+  function saveHistory(arr) { try { localStorage.setItem(historyKey(), JSON.stringify(arr)); } catch (e) {} }
+  function loadVault() { try { return JSON.parse(localStorage.getItem(vaultKey()) || "[]"); } catch (e) { return []; } }
+  function saveVault(arr) { try { localStorage.setItem(vaultKey(), JSON.stringify(arr)); } catch (e) {} }
+
+  function hasAttempt1Done() {
+    return loadHistory().length > 0;
+  }
+
+  function openDashboard() {
+    var tr = curTrack();
+    $("btn-logout").classList.remove("hidden");
+    $("dash-track-badge").textContent = (tr.id === "m1" ? "📐 " : "∫ ") + tr.name_ar;
+    $("dash-welcome").textContent = "أهلاً بك، " + state.session.name;
+    var rem = Math.max(0, state.session.maxAttempts - state.session.usedAttempts);
+    $("dash-meta").textContent = "الكود: " + state.session.code + " • المحاولات المتبقية: " + rem + " من " + state.session.maxAttempts;
+    $("vault-count").textContent = loadVault().length;
+
+    var unlocked = hasAttempt1Done();
+    $("dash-pb-title").textContent = unlocked ? "📘 تحميل الدليل البصري والتكتيكي (PDF)" : "🔒 الدليل البصري والتكتيكي (PDF)";
+    $("dash-pb-sub").textContent = unlocked ? "مفتوح لك الآن — راجع صفحات معاييرك الضعيفة قبل المحاولة التالية." : "يُفتح تلقائياً فور إتمامك المحاولة التشخيصية الأولى.";
+
+    var hist = loadHistory();
+    if (!hist.length) {
+      $("dash-history").innerHTML = '<p style="color:var(--muted);font-size:.9rem;">لم تُكمل محاولتك الأولى بعد — اضغط «ابدأ المحاولة المحاكية الآن» لتشخيص مستواك وفتح الدليل البصري.</p>';
+    } else {
+      $("dash-history").innerHTML = hist.map(function(h) {
+        return '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid var(--border);">' +
+          '<span><strong>المحاولة #' + h.attemptNo + '</strong> — ' + h.date + '</span>' +
+          '<span class="badge ' + (h.scorePct >= 70 ? 'b-green' : h.scorePct >= 50 ? 'b-amber' : 'b-red') + '">' + h.scorePct + '%</span></div>';
+      }).join("");
+    }
+    showView("dashboard");
+  }
+
+  window.handlePlaybookDownloadClick = function() {
+    if (!state.session) { toast("🔒 الدليل حصري للمشتركين بعد التفعيل."); return; }
+    if (!hasAttempt1Done()) {
+      toast("🔒 يُفتح الدليل بعد إتمام المحاولة الأولى.");
+      return;
+    }
+    var tr = curTrack();
+    var url = CONFIG.SITE_BASE_URL + tr.playbook_file;
+    var a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    toast("📘 جاري فتح الدليل البصري والتكتيكي...");
+  };
+
+  window.startProAttempt = function() {
+    if (!state.session) return;
+    var hist = loadHistory();
+    var weakStds = hist.length ? (hist[hist.length - 1].weakStds || []) : [];
+
+    if (state.session.demo && SANDBOX_BANK) {
+      var sb = SANDBOX_BANK[state.session.track];
+      var nextAtt = state.session.usedAttempts + 1;
+      if (nextAtt > state.session.maxAttempts) { toast("انتهت المحاولات التجريبية."); return; }
+      state.session.usedAttempts = nextAtt;
+      beginExamRun(nextAtt, sb.forms[(nextAtt - 1) % sb.forms.length].slice(), sb.remedial);
+      return;
+    }
+
+    $("btn-start-exam").disabled = true;
+    $("btn-start-exam").textContent = "جاري تجهيز النموذج...";
+    callApi({ action: "start_attempt", code: state.session.code, weakStds: weakStds }).then(function(res) {
+      $("btn-start-exam").disabled = false;
+      $("btn-start-exam").textContent = "🚀 ابدأ المحاولة المحاكية الآن";
+      if (!res.ok) { toast(res.error || "تعذر بدء المحاولة."); return; }
+      state.session.usedAttempts = res.attemptNo;
+      beginExamRun(res.attemptNo, res.questions, res.remedial);
+    });
+  };
+
+  function beginExamRun(attemptNo, questions, remedial) {
+    state.examAttemptNo = attemptNo;
+    state.examQs = questions;
+    state.examRem = remedial || {};
+    state.examIdx = 0;
+    state.examAns = {};
+    state.examFlags = {};
+    state.examStrikes = {};
+    state.examTimes = {};
+    state.examConf = {};
+    state.examStartedAt = Date.now();
+    state.qEnteredAt = Date.now();
+    $("exam-hdr").textContent = "المحاولة #" + attemptNo + " — " + curTrack().short_ar;
+
+    clearInterval(state.timerId);
+    var secs = questions.length * 75;
+    state.timerId = setInterval(function() {
+      secs--;
+      var m = Math.floor(Math.max(0, secs) / 60), s = Math.max(0, secs) % 60;
+      $("exam-timer").textContent = "⏱️ " + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      if (secs <= 0) { clearInterval(state.timerId); submitProExam(); }
+    }, 1000);
+
+    showView("exam");
+    renderExamQ();
+  }
+
+  function recordQTime() {
+    var now = Date.now();
+    var spent = Math.round((now - state.qEnteredAt) / 1000);
+    state.examTimes[state.examIdx] = (state.examTimes[state.examIdx] || 0) + spent;
+    state.qEnteredAt = now;
+  }
+
+  function renderExamQ() {
+    var q = state.examQs[state.examIdx];
+    var tr = curTrack();
+    var sel = state.examAns[state.examIdx];
+    var strikes = state.examStrikes[state.examIdx] || {};
+    var svgHtml = (q.svg && tr.svgs[q.svg]) ? '<div class="svg-frame"><img src="' + tr.svgs[q.svg] + '" alt="شكل" /></div>' : '';
+    var optsHtml = q.options.map(function(o, oi) {
+      var cls = "opt-btn" + (sel === oi ? " selected" : "") + (strikes[oi] ? " struck" : "");
+      return '<button class="' + cls + '" onclick="pickExam(' + oi + ')"><span>' + o + '</span>' +
+        '<span class="strike-mini" onclick="event.stopPropagation();toggleStrike(' + oi + ')">شطب</span></button>';
+    }).join("");
+
+    var cf = state.examConf[state.examIdx] || "";
+    var confBar = '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);font-size:.78rem;color:var(--muted);">' +
+      '<span>درجة يقينك (اختياري):</span>' +
+      '<button type="button" class="btn btn-sm ' + (cf === "high" ? "btn-primary" : "btn-outline") + '" style="padding:3px 9px;font-size:.75rem;" onclick="pickConf(\'high\')">🎯 متأكد</button>' +
+      '<button type="button" class="btn btn-sm ' + (cf === "mid" ? "btn-primary" : "btn-outline") + '" style="padding:3px 9px;font-size:.75rem;" onclick="pickConf(\'mid\')">🤔 متردد</button>' +
+      '<button type="button" class="btn btn-sm ' + (cf === "low" ? "btn-primary" : "btn-outline") + '" style="padding:3px 9px;font-size:.75rem;" onclick="pickConf(\'low\')">🎲 تخمين</button>' +
+      '</div>';
+
+    $("exam-q-box").innerHTML =
+      '<div style="font-size:.82rem;color:var(--muted);margin-bottom:6px;">سؤال ' + (state.examIdx + 1) + ' من ' + state.examQs.length + ' • المعيار ' + esc(q.indicator) + '</div>' +
+      '<div style="font-size:1.02rem;font-weight:700;margin-bottom:10px;">' + q.text + '</div>' + svgHtml + optsHtml + confBar;
+
+    var navHtml = "";
+    for (var i = 0; i < state.examQs.length; i++) {
+      var dcls = "q-dot" + (state.examAns[i] !== undefined ? " ans" : "") + (state.examFlags[i] ? " flag" : "") + (i === state.examIdx ? " cur" : "");
+      navHtml += '<button class="' + dcls + '" onclick="jumpExam(' + i + ')">' + (i + 1) + '</button>';
+    }
+    $("exam-nav").innerHTML = navHtml;
+  }
+
+  window.pickExam = function(oi) { state.examAns[state.examIdx] = oi; renderExamQ(); };
+  window.pickConf = function(lvl) { state.examConf[state.examIdx] = (state.examConf[state.examIdx] === lvl ? '' : lvl); renderExamQ(); };
+  window.toggleStrike = function(oi) {
+    state.examStrikes[state.examIdx] = state.examStrikes[state.examIdx] || {};
+    state.examStrikes[state.examIdx][oi] = !state.examStrikes[state.examIdx][oi];
+    renderExamQ();
+  };
+  window.toggleFlag = function() { state.examFlags[state.examIdx] = !state.examFlags[state.examIdx]; renderExamQ(); };
+  window.jumpExam = function(i) { recordQTime(); state.examIdx = i; renderExamQ(); };
+  window.moveExam = function(d) {
+    recordQTime();
+    var nxt = state.examIdx + d;
+    if (nxt >= 0 && nxt < state.examQs.length) { state.examIdx = nxt; renderExamQ(); }
+  };
+
+  window.submitProExam = function() {
+    recordQTime();
+    clearInterval(state.timerId);
+    var tr = curTrack();
+    var correct = 0;
+    var stdScores = {};
+    tr.standards.forEach(function(s) { stdScores[s.id] = { right: 0, total: 0, pct: 0 }; });
+    var qFastOk = 0, qSlowOk = 0, qRushErr = 0, qGapErr = 0, highConfErrs = [], confUsed = 0;
+    var vault = loadVault();
+    var existingIds = {};
+    vault.forEach(function(v) { existingIds[v.id] = true; });
+
+    state.examQs.forEach(function(q, i) {
+      var st = stdScores[q.std] || (stdScores[q.std] = { right: 0, total: 0, pct: 0 });
+      st.total++;
+      var isOk = state.examAns[i] === q.correct;
+      var t = state.examTimes[i] || 30;
+      if (isOk) {
+        correct++; st.right++;
+        if (t <= 60) qFastOk++; else qSlowOk++;
+      } else {
+        if (t < 25) qRushErr++; else qGapErr++;
+        var isHiConf = state.examConf[i] === "high";
+        if (isHiConf) highConfErrs.push(q.indicator);
+        if (!existingIds[q.id]) {
+          vault.push({
+            id: q.id, indicator: q.indicator, text: q.text,
+            answer: q.options[q.correct], feedback: q.feedback,
+            highConf: isHiConf, srStage: 0, srNextDue: Date.now() + 86400000
+          });
+          existingIds[q.id] = true;
+        }
+      }
+      if (state.examConf[i]) confUsed++;
+    });
+    saveVault(vault);
+
+    var weakStds = [];
+    tr.standards.forEach(function(s) {
+      var st = stdScores[s.id];
+      st.pct = st.total ? Math.round((st.right / st.total) * 100) : 0;
+      if (st.pct < 70) weakStds.push(s.id);
+    });
+
+    var scorePct = Math.round((correct / state.examQs.length) * 100);
+    var durationSec = Math.round((Date.now() - state.examStartedAt) / 1000);
+    var peerPct = Math.min(98, Math.max(18, Math.round(scorePct * 0.92 + 5)));
+
+    var result = {
+      attemptNo: state.examAttemptNo,
+      date: new Date().toLocaleDateString("ar-SA"),
+      scorePct: scorePct,
+      correct: correct,
+      total: state.examQs.length,
+      durationSec: durationSec,
+      stdScores: stdScores,
+      weakStds: weakStds,
+      matrix: { qFastOk: qFastOk, qSlowOk: qSlowOk, qRushErr: qRushErr, qGapErr: qGapErr },
+      peerPercentile: peerPct,
+      highConfErrs: highConfErrs,
+      confUsed: confUsed
+    };
+    state.lastResult = result;
+
+    var hist = loadHistory();
+    hist.push({ attemptNo: result.attemptNo, date: result.date, scorePct: scorePct, weakStds: weakStds });
+    saveHistory(hist);
+
+    if (!state.session.demo && CONFIG.API_URL.indexOf("http") === 0) {
+      callApi({
+        action: "save_result",
+        code: state.session.code,
+        track: state.session.track,
+        name: state.session.name,
+        attemptNo: result.attemptNo,
+        scorePct: scorePct,
+        durationSec: durationSec,
+        weakStandards: weakStds.join(",")
+      }).then(function(r) {
+        if (r && r.ok && r.peerPercentile) {
+          result.peerPercentile = r.peerPercentile;
+          renderResults();
+        }
+      });
+    }
+    renderResults();
+    showView("results");
+  };
+
+  function renderResults() {
+    var r = state.lastResult;
+    var tr = curTrack();
+    var tier = r.scorePct >= 80 ? "🏆 خبير (80+)" : r.scorePct >= 70 ? "✅ متقدم (70+)" : r.scorePct >= 50 ? "📘 ممارس (50+)" : "🚨 بحاجة لخطة إنقاذ";
+    $("res-summary-card").innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">' +
+      '<div><span class="badge b-indigo">' + esc(tr.name_ar) + ' • المحاولة #' + r.attemptNo + '</span>' +
+      '<h2 style="margin:8px 0 4px;">النتيجة: ' + r.scorePct + '% (' + r.correct + ' / ' + r.total + ')</h2>' +
+      '<div style="font-size:.9rem;color:var(--muted);">التصنيف المتوقع: <strong>' + tier + '</strong> • ترتيبك بين أقران المسار: أعلى من <strong>' + r.peerPercentile + '%</strong></div></div></div>';
+
+    // v4.3 Q1 Learning Science: Weighted Predictive Gain + Hypercorrection Alert
+    var gainList = [];
+    tr.standards.forEach(function(s) {
+      var sc = r.stdScores[s.id];
+      if (sc && sc.pct < 75) {
+        var wNum = parseFloat(String(s.weight || 8).replace(/[^0-9.]/g, "")) || 8;
+        var gain = Math.max(1, Math.round(wNum * (85 - sc.pct) / 100));
+        gainList.push({ code: s.code, title: s.title, weight: wNum, gain: gain });
+      }
+    });
+    gainList.sort(function(a, b) { return b.gain - a.gain; });
+    var top2 = gainList.slice(0, 2);
+    var totalGain = top2.reduce(function(acc, x) { return acc + x.gain; }, 0);
+    var projected = Math.min(98, r.scorePct + totalGain);
+    var q1Html = "";
+    if (top2.length) {
+      q1Html += '<div style="margin-top:12px;padding:11px 13px;border-radius:12px;background:#eef2ff;border-right:4px solid var(--indigo);font-size:.87rem;">' +
+        '<strong>🎯 خريطة المكسب السريع (حسب أوزان قياس):</strong> إغلاق ' +
+        top2.map(function(x) { return '<strong>' + esc(x.code) + ' (' + x.weight + '%)</strong>'; }).join(" و ") +
+        ' فقط يرفع درجتك المتوقعة من <strong>' + r.scorePct + '%</strong> إلى <strong>' + projected + '%+</strong> (قفزة +' + totalGain + ' نقطة بأقل مجهود).</div>';
+    }
+    if (r.highConfErrs && r.highConfErrs.length) {
+      q1Html += '<div style="margin-top:8px;padding:10px 13px;border-radius:12px;background:#fef2f2;border-right:4px solid #dc2626;font-size:.85rem;">' +
+        '<strong>🔥 رادار الثقة المفرطة (أقوى لحظة تثبيت):</strong> أخطأت في <strong>' + r.highConfErrs.length + '</strong> سؤالاً كنت متأكداً منها (' + esc(r.highConfErrs.slice(0, 4).join("، ")) + '). راجعها أولاً في خزنة الأخطاء لتصحيح المفهوم جذرياً.</div>';
+    } else if (r.confUsed > 0) {
+      q1Html += '<div style="margin-top:8px;padding:9px 13px;border-radius:12px;background:#ecfdf5;border-right:4px solid #059669;font-size:.84rem;">' +
+        '<strong>✅ معايرة ثقة ممتازة:</strong> لم تقع في أي خطأ ثقة مفرطة في هذه المحاولة!</div>';
+    }
+    if (q1Html) $("res-summary-card").innerHTML += q1Html;
+
+    $("res-pb-heading").textContent = "الدليل البصري والتكتيكي الشامل — " + tr.name_ar + " (PDF)";
+    var weakPages = [];
+    tr.standards.forEach(function(s) {
+      if (r.stdScores[s.id].pct < 70) weakPages.push(s.code + " (ص " + s.page + ")");
+    });
+    $("res-pb-pages").textContent = weakPages.length
+      ? "🎯 صفحاتك المستهدفة الآن في الدليل: " + weakPages.join(" • ")
+      : "🌟 أداؤك متقدم في جميع المعايير! راجع صفحات القوانين السريعة لتثبيت رتبة الخبير 80+.";
+
+    var stHtml = "";
+    tr.standards.forEach(function(s) {
+      var sc = r.stdScores[s.id];
+      var color = sc.pct >= 70 ? "#059669" : sc.pct >= 50 ? "#d97706" : "#dc2626";
+      var bcls = sc.pct >= 70 ? "b-green" : sc.pct >= 50 ? "b-amber" : "b-red";
+      stHtml += '<div style="padding:10px 0;border-bottom:1px solid var(--border);">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '<div><strong>' + esc(s.code) + '</strong> — ' + esc(s.title) + ' <span class="badge ' + bcls + '">' + sc.pct + '% (' + sc.right + '/' + sc.total + ')</span></div>' +
+        '<button class="btn btn-sm btn-outline" onclick="openRemedial(\'' + s.id + '\')">تدريب علاجي (5 أسئلة)</button></div>' +
+        '<div class="std-bar-wrap"><div class="std-bar" style="width:' + sc.pct + '%;background:' + color + ';"></div></div></div>';
+    });
+    $("res-standards").innerHTML = stHtml;
+
+    var m = r.matrix;
+    $("res-matrix").innerHTML =
+      '<div class="qk-card"><h4>⚡ إتقان سريع: ' + m.qFastOk + ' سؤالاً</h4><p style="margin:0;font-size:.84rem;color:var(--muted);">إجابات صحيحة بزمن مثالي.</p></div>' +
+      '<div class="qk-card"><h4>🐢 إتقان بطيء: ' + m.qSlowOk + ' سؤالاً</h4><p style="margin:0;font-size:.84rem;color:var(--muted);">صحيحة لكنها استهلكت أكثر من دقيقة.</p></div>' +
+      '<div class="qk-card"><h4>⚠️ تسرّع قاتل: ' + m.qRushErr + ' سؤالاً</h4><p style="margin:0;font-size:.84rem;color:var(--muted);">أخطاء سريعة (< 25 ثانية) بسبب عدم قراءة المطلوب بدقة.</p></div>' +
+      '<div class="qk-card"><h4>🎯 فجوة مفاهيمية: ' + m.qGapErr + ' سؤالاً</h4><p style="margin:0;font-size:.84rem;color:var(--muted);">تحتاج مراجعة صفحتها في الدليل البصري ثم التدريب العلاجي.</p></div>';
+  }
+
+  // REMEDIAL
+  window.openRemedial = function(stdId) {
+    var tr = curTrack();
+    var std = tr.standards.find(function(x) { return x.id === stdId; });
+    var list = (state.examRem && state.examRem[stdId]) ? state.examRem[stdId] : [];
+    $("rem-title").textContent = "التدريب العلاجي: " + (std ? std.code + " — " + std.title : stdId);
+    if (!list.length) {
+      $("rem-body").innerHTML = "<p>لا تتوفر أسئلة علاجية لهذا المعيار حالياً.</p>";
+      showView("remedial");
+      return;
+    }
+    $("rem-body").innerHTML = list.map(function(q, qi) {
+      return '<div style="padding:12px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;">' +
+        '<div style="font-weight:700;margin-bottom:8px;">' + (qi + 1) + '. ' + q.text + '</div>' +
+        q.options.map(function(o, oi) {
+          return '<button class="opt-btn" id="rem_' + qi + '_' + oi + '" onclick="pickRem(' + qi + ',' + oi + ',' + q.correct + ')" data-fb="' + esc(q.feedback) + '"><span>' + o + '</span></button>';
+        }).join("") +
+        '<div id="rem_fb_' + qi + '" class="hidden" style="margin-top:8px;padding:9px;border-radius:9px;background:#eef2ff;font-size:.85rem;"></div></div>';
+    }).join("");
+    showView("remedial");
+  };
+
+  window.pickRem = function(qi, oi, cor) {
+    var btn = $("rem_" + qi + "_" + oi);
+    var cbtn = $("rem_" + qi + "_" + cor);
+    if (btn) btn.classList.add(oi === cor ? "correct" : "wrong");
+    if (cbtn) cbtn.classList.add("correct");
+    var f = $("rem_fb_" + qi);
+    var fb = btn ? (btn.getAttribute("data-fb") || "") : ""; if (f) { f.innerHTML = "<strong>التبرير:</strong> " + fb; f.classList.remove("hidden"); }
+  };
+
+  // VAULT FLASHCARDS
+  window.openVault = function() {
+    state.vaultIdx = 0; state.vaultFlipped = false;
+    renderVault();
+    showView("vault");
+  };
+  function renderVault() {
+    var v = loadVault();
+    if (!v.length) {
+      $("vault-body").innerHTML = '<p style="color:var(--muted);">خزنة الأخطاء فارغة حالياً — تُحفظ أخطاؤك تلقائياً بعد كل محاولة بنظام التكرار المتباعد (1–3–7 أيام).</p>';
+      return;
+    }
+    var now = Date.now();
+    var dueCount = v.filter(function(x) { return !x.srNextDue || x.srNextDue <= now; }).length;
+    var idx = state.vaultIdx % v.length;
+    var item = v[idx];
+    var stg = item.srStage || 0;
+    var stgLabels = ["مرحلة 1 (تثبيت اليوم 1)", "مرحلة 2 (مراجعة بعد 3 أيام)", "مرحلة 3 (تثبيت نهائي بعد 7 أيام)"];
+    var nextLabel = stg === 0 ? "تأجيل 3 أيام" : stg === 1 ? "تأجيل 7 أيام" : "إغلاق كمتقَن ✓";
+    var hiBadge = item.highConf ? ' <span class="badge b-red">🔥 خطأ ثقة مفرطة</span>' : '';
+    $("vault-body").innerHTML =
+      '<div style="padding:9px 12px;border-radius:10px;background:#eef2ff;font-size:.83rem;margin-bottom:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">' +
+      '<span><strong>🔁 التكرار المتباعد (1–3–7 أيام):</strong> مستحق اليوم <strong>' + dueCount + '</strong> من ' + v.length + '</span>' +
+      '<span style="color:var(--indigo);font-weight:700;">' + (stgLabels[stg] || stgLabels[0]) + '</span></div>' +
+      '<div style="font-size:.82rem;color:var(--muted);margin-bottom:8px;">بطاقة ' + (idx + 1) + ' من ' + v.length + ' • المعيار ' + esc(item.indicator) + hiBadge + '</div>' +
+      '<div class="flashcard" onclick="flipVault()">' +
+      (state.vaultFlipped
+        ? '<div style="color:#065f46;font-weight:800;margin-bottom:8px;">✅ الإجابة الصحيحة: ' + item.answer + '</div><div style="font-size:.92rem;">' + esc(item.feedback) + '</div>'
+        : '<div style="font-size:1.05rem;font-weight:700;">' + item.text + '</div><div style="margin-top:14px;font-size:.82rem;color:var(--indigo);">اضغط على البطاقة لإظهار الإجابة والتبرير</div>') +
+      '</div>' +
+      '<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;">' +
+      '<button class="btn btn-primary btn-sm" style="background:#059669;" onclick="srVaultRate(true)">✅ أتقنتها الآن (' + nextLabel + ')</button>' +
+      '<button class="btn btn-outline btn-sm" onclick="srVaultRate(false)">🔁 أخطأت (إعادة غداً)</button>' +
+      '<button class="btn btn-outline btn-sm" onclick="stepVault(1)">التالية ←</button></div>';
+  }
+  window.srVaultRate = function(passed) {
+    var v = loadVault();
+    if (!v.length) return;
+    var idx = state.vaultIdx % v.length;
+    var it = v[idx];
+    if (passed) {
+      var stg = (it.srStage || 0) + 1;
+      if (stg >= 3) {
+        v.splice(idx, 1);
+        toast("🏆 ممتاز! أتممت مراحل التكرار المتباعد وأُغلقت البطاقة نهائياً");
+      } else {
+        it.srStage = stg;
+        it.srNextDue = Date.now() + (stg === 1 ? 3 : 7) * 86400000;
+        toast("✅ تم ترحيل البطاقة للمراجعة القادمة بعد " + (stg === 1 ? "3 أيام" : "7 أيام"));
+        state.vaultIdx = (idx + 1) % v.length;
+      }
+    } else {
+      it.srStage = 0;
+      it.srNextDue = Date.now() + 86400000;
+      toast("🔁 تم جدولة البطاقة لإعادة الاختبار غداً");
+      state.vaultIdx = (idx + 1) % v.length;
+    }
+    saveVault(v);
+    state.vaultFlipped = false;
+    renderVault();
+  };
+  window.flipVault = function() { state.vaultFlipped = !state.vaultFlipped; renderVault(); };
+  window.stepVault = function(d) {
+    var v = loadVault();
+    if (!v.length) return;
+    state.vaultIdx = (state.vaultIdx + d + v.length) % v.length;
+    state.vaultFlipped = false;
+    renderVault();
+  };
+
+  // UNIVERSAL CANVAS HELPERS + PURE-JS PDF 1.4 GENERATOR
+  function drawRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function canvasPagesToPdfBlob(canvases) {
+    var parts = [], offsets = [0], pos = 0;
+    function pushStr(s) {
+      var b = new Uint8Array(s.length);
+      for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 0xff;
+      parts.push(b); pos += b.length;
+    }
+    function pushBin(u8) { parts.push(u8); pos += u8.length; }
+    function obj(n, fn) { offsets[n] = pos; pushStr(n + " 0 obj\n"); fn(); pushStr("\nendobj\n"); }
+
+    pushStr("%PDF-1.4\n");
+    var pageIds = [], nextId = 3;
+    var imgs = canvases.map(function(c) {
+      var dataUrl = c.toDataURL("image/jpeg", 0.92);
+      var bin = atob(dataUrl.split(",")[1]);
+      var u8 = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      return { w: c.width, h: c.height, u8: u8 };
+    });
+    var totalObjs = 2 + imgs.length * 3;
+    for (var i = 0; i < imgs.length; i++) pageIds.push(3 + i * 3);
+
+    obj(1, function() { pushStr("<< /Type /Catalog /Pages 2 0 R >>"); });
+    obj(2, function() { pushStr("<< /Type /Pages /Kids [" + pageIds.map(function(id) { return id + " 0 R"; }).join(" ") + "] /Count " + pageIds.length + " >>"); });
+
+    imgs.forEach(function(im, idx) {
+      var pId = 3 + idx * 3, cId = pId + 1, imId = pId + 2;
+      var pw = 595.28, ph = Math.round((im.h / im.w) * pw * 100) / 100;
+      obj(pId, function() {
+        pushStr("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pw + " " + ph + "] /Resources << /XObject << /Im0 " + imId + " 0 R >> >> /Contents " + cId + " 0 R >>");
+      });
+      var stream = "q " + pw + " 0 0 " + ph + " 0 0 cm /Im0 Do Q";
+      obj(cId, function() { pushStr("<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream"); });
+      obj(imId, function() {
+        pushStr("<< /Type /XObject /Subtype /Image /Width " + im.w + " /Height " + im.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + im.u8.length + " >>\nstream\n");
+        pushBin(im.u8);
+        pushStr("\nendstream");
+      });
+    });
+
+    var xrefPos = pos;
+    pushStr("xref\n0 " + (totalObjs + 1) + "\n0000000000 65535 f \n");
+    for (var n = 1; n <= totalObjs; n++) {
+      pushStr(String(offsets[n]).padStart(10, "0") + " 00000 n \n");
+    }
+    pushStr("trailer\n<< /Size " + (totalObjs + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF");
+    return new Blob(parts, { type: "application/pdf" });
+  }
+
+  function deliverBlob(blob, filename) {
+    var file = null;
+    try { file = new File([blob], filename, { type: blob.type }); } catch (e) {}
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: filename }).catch(function() { triggerDl(blob, filename); });
+    } else {
+      triggerDl(blob, filename);
+    }
+  }
+  function triggerDl(blob, filename) {
+    var u = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = u; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(u); }, 4000);
+  }
+
+  window.downloadCertificatePdf = function() {
+    if (!state.lastResult || !state.session) return;
+    var r = state.lastResult, tr = curTrack();
+    var c = document.createElement("canvas"); c.width = 1400; c.height = 990;
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#1e1b4b"; ctx.fillRect(0, 0, 1400, 990);
+    ctx.fillStyle = "#ffffff"; drawRoundRect(ctx, 48, 48, 1304, 894, 24); ctx.fill();
+    ctx.strokeStyle = "#d97706"; ctx.lineWidth = 6; drawRoundRect(ctx, 72, 72, 1256, 846, 18); ctx.stroke();
+    ctx.textAlign = "center"; ctx.fillStyle = "#1e1b4b";
+    ctx.font = "bold 46px Tahoma, Arial"; ctx.fillText("شهادة جاهزية للرخصة المهنية — رياضيات برو", 700, 190);
+    ctx.fillStyle = "#4f46e5"; ctx.font = "bold 34px Tahoma, Arial"; ctx.fillText(tr.name_ar, 700, 260);
+    ctx.fillStyle = "#0f172a"; ctx.font = "bold 52px Tahoma, Arial"; ctx.fillText(state.session.name, 700, 390);
+    ctx.fillStyle = "#059669"; ctx.font = "bold 72px Tahoma, Arial"; ctx.fillText(r.scorePct + "%", 700, 520);
+    ctx.fillStyle = "#475569"; ctx.font = "28px Tahoma, Arial";
+    ctx.fillText("المحاولة #" + r.attemptNo + " • الترتيب بين الأقران: أعلى من " + r.peerPercentile + "% • التاريخ: " + r.date, 700, 620);
+    ctx.fillStyle = "#1e1b4b"; ctx.font = "bold 24px Tahoma, Arial";
+    ctx.fillText("منصة رياضيات برو | Math Pro", 700, 820);
+    deliverBlob(canvasPagesToPdfBlob([c]), "math-pro-certificate-" + tr.id + ".pdf");
+    toast("🏅 تم تجهيز شهادة الجاهزية (PDF)");
+  };
+
+  window.downloadRescuePlanPdf = function(days) {
+    if (!state.lastResult || !state.session) return;
+    var r = state.lastResult, tr = curTrack();
+    var c = document.createElement("canvas"); c.width = 1240; c.height = 1754;
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, 1240, 1754);
+    ctx.fillStyle = "#1e1b4b"; ctx.fillRect(0, 0, 1240, 190);
+    ctx.fillStyle = "#ffffff"; ctx.textAlign = "right";
+    ctx.font = "bold 40px Tahoma, Arial"; ctx.fillText("خطة الإنقاذ المركزة (" + days + " أيام) — " + tr.name_ar, 1180, 90);
+    ctx.font = "24px Tahoma, Arial"; ctx.fillStyle = "#e2e8f0";
+    ctx.fillText("المتدرب: " + state.session.name + " • النتيجة: " + r.scorePct + "% • " + r.date, 1180, 145);
+
+    var ranked = tr.standards.map(function(s) {
+      return { code: s.code, title: s.title, pct: r.stdScores[s.id].pct, page: s.page };
+    }).sort(function(a, b) { return a.pct - b.pct; });
+
+    var y = 260;
+    ranked.forEach(function(item, idx) {
+      ctx.fillStyle = item.pct < 50 ? "#fef2f2" : item.pct < 70 ? "#fffbeb" : "#ecfdf5";
+      drawRoundRect(ctx, 60, y - 34, 1120, 92, 14); ctx.fill();
+      ctx.fillStyle = "#0f172a"; ctx.font = "bold 26px Tahoma, Arial";
+      ctx.fillText("اليوم " + ((idx % days) + 1) + ": " + item.code + " — " + item.title + " (" + item.pct + "%)", 1150, y + 4);
+      ctx.fillStyle = "#475569"; ctx.font = "21px Tahoma, Arial";
+      ctx.fillText("افتح ص " + item.page + " في الدليل البصري (10 دقائق) ← حل 5 أسئلة علاجية على المنصة.", 1150, y + 42);
+      y += 110;
+    });
+    deliverBlob(canvasPagesToPdfBlob([c]), "math-pro-rescue-" + tr.id + "-" + days + "d.pdf");
+    toast("📄 تم تجهيز خطة الإنقاذ (PDF)");
+  };
+
+  window.downloadViralScorecard = function() {
+    if (!state.lastResult) return;
+    var r = state.lastResult, tr = curTrack();
+    var c = document.createElement("canvas"); c.width = 1080; c.height = 1080;
+    var ctx = c.getContext("2d");
+    var grd = ctx.createLinearGradient(0, 0, 1080, 1080);
+    grd.addColorStop(0, "#1e1b4b"); grd.addColorStop(1, "#065f46");
+    ctx.fillStyle = grd; ctx.fillRect(0, 0, 1080, 1080);
+    ctx.fillStyle = "rgba(255,255,255,0.1)"; drawRoundRect(ctx, 70, 70, 940, 940, 36); ctx.fill();
+    ctx.textAlign = "center"; ctx.fillStyle = "#fbbf24";
+    ctx.font = "bold 42px Tahoma, Arial"; ctx.fillText("بطاقة جاهزية الرخصة المهنية", 540, 210);
+    ctx.fillStyle = "#ffffff"; ctx.font = "bold 36px Tahoma, Arial"; ctx.fillText(tr.name_ar, 540, 280);
+    ctx.font = "bold 160px Tahoma, Arial"; ctx.fillStyle = "#34d399"; ctx.fillText(r.scorePct + "%", 540, 520);
+    ctx.font = "bold 34px Tahoma, Arial"; ctx.fillStyle = "#ffffff";
+    ctx.fillText("أعلى من " + r.peerPercentile + "% من أقران المسار", 540, 640);
+    ctx.font = "28px Tahoma, Arial"; ctx.fillStyle = "#cbd5e1";
+    ctx.fillText("منصة رياضيات برو | Math Pro", 540, 880);
+    c.toBlob(function(blob) { deliverBlob(blob, "math-pro-scorecard.png"); toast("🎨 تم حفظ بطاقة الإنجاز"); });
+  };
+
+  window.openPreviewWhatsAppChallenge = function(pct) {
+    var tr = curTrack();
+    var msg = "حققت " + pct + "% في التشخيص السريع للرخصة المهنية (" + tr.name_ar + ") على منصة رياضيات برو! ⚔️ أتحدّاك تتفوّق على نتيجتي خلال 3 دقائق: " + CONFIG.SITE_BASE_URL;
+    if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(function() {});
+    var a = document.createElement("a");
+    a.href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(msg);
+    a.target = "_blank"; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast("⚔️ تم نسخ رسالة التحدي وفتح واتساب");
+  };
+
+  window.openWhatsAppChallenge = function() {
+    if (!state.lastResult) return;
+    var tr = curTrack();
+    var msg = "حققت " + state.lastResult.scorePct + "% في محاكاة الرخصة المهنية (" + tr.name_ar + ") على منصة رياضيات برو! تحدّني وجرّب التشخيص المجاني: " + CONFIG.SITE_BASE_URL;
+    if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(function() {});
+    var a = document.createElement("a");
+    a.href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(msg);
+    a.target = "_blank"; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast("📲 تم نسخ رسالة التحدي وفتح واتساب");
+  };
+
+  window.__SANAD_CTX__ = function() { return { code: (state.session && state.session.code) || "", track: (TRACKS_META[state.track] && TRACKS_META[state.track].name_ar) || "", apiUrl: CONFIG.API_URL || "", isLive: IS_LIVE_BUILD }; };
+
+  // INIT
+  selectTrack("m1");
+  calcMoe();
+})();
+</script>
+
+<!-- «سند برو | Sanad Pro» Floating AI Assistant Widget -->
+<style>
+  #sanad-fab {
+    position: fixed; left: 18px; bottom: 18px; z-index: 950;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 16px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.22);
+    background: linear-gradient(135deg, #1e1b4b, #4338ca); color: #fff;
+    font-family: inherit; font-size: .92rem; font-weight: 800;
+    box-shadow: 0 10px 26px rgba(15,23,42,.26); cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  #sanad-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(15,23,42,.32); }
+  #sanad-fab .sanad-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245,158,11,.28); display: inline-block;
+  }
+  #sanad-drawer {
+    position: fixed; left: 18px; bottom: 76px; z-index: 960;
+    width: min(390px, calc(100vw - 24px)); max-height: min(560px, 76vh);
+    background: #ffffff; border: 1px solid #cbd5e1; border-radius: 18px;
+    box-shadow: 0 22px 48px rgba(15,23,42,.24);
+    display: flex; flex-direction: column; overflow: hidden;
+    direction: rtl; text-align: right;
+  }
+  #sanad-drawer.sanad-hidden { display: none !important; }
+  .sanad-head {
+    background: linear-gradient(135deg, #1e1b4b, #4338ca); color: #fff;
+    padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .sanad-title { font-weight: 800; font-size: 1rem; display: flex; align-items: center; gap: 7px; }
+  .sanad-sub { font-size: .76rem; color: rgba(255,255,255,.86); margin-top: 2px; }
+  .sanad-close {
+    background: rgba(255,255,255,.15); color: #fff; border: none;
+    width: 30px; height: 30px; border-radius: 10px; font-size: 1.05rem;
+    cursor: pointer; font-weight: 800; line-height: 1;
+  }
+  .sanad-msgs {
+    flex: 1; overflow-y: auto; padding: 12px; background: #f8fafc;
+    display: flex; flex-direction: column; gap: 10px; min-height: 220px;
+  }
+  .sanad-msg {
+    max-width: 88%; padding: 10px 12px; border-radius: 14px;
+    font-size: .88rem; line-height: 1.65; word-wrap: break-word;
+  }
+  .sanad-msg.bot {
+    align-self: flex-start; background: #ffffff; color: #0f172a;
+    border: 1px solid #e2e8f0; border-top-right-radius: 4px;
+  }
+  .sanad-msg.user {
+    align-self: flex-end; background: #4338ca; color: #ffffff;
+    border-top-left-radius: 4px;
+  }
+  .sanad-chips {
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px;
+    background: #ffffff; border-top: 1px solid #e2e8f0;
+  }
+  .sanad-chip {
+    font-family: inherit; font-size: .76rem; font-weight: 700;
+    background: #f1f5f9; color: #1e1b4b; border: 1px solid #cbd5e1;
+    border-radius: 999px; padding: 5px 10px; cursor: pointer;
+  }
+  .sanad-chip:hover { background: #e2e8f0; }
+  .sanad-form {
+    display: flex; gap: 8px; padding: 10px 12px;
+    background: #ffffff; border-top: 1px solid #e2e8f0;
+  }
+  #sanad-input {
+    flex: 1; border: 1.5px solid #cbd5e1; border-radius: 12px;
+    padding: 9px 12px; font-family: inherit; font-size: .88rem;
+    outline: none; background: #f8fafc; color: #0f172a;
+  }
+  #sanad-input:focus { border-color: #4338ca; background: #fff; }
+  #sanad-send {
+    background: #4338ca; color: #fff; border: none; border-radius: 12px;
+    padding: 0 15px; font-family: inherit; font-size: .88rem; font-weight: 800;
+    cursor: pointer; white-space: nowrap;
+  }
+  #sanad-send:disabled { opacity: .55; cursor: not-allowed; }
+  @media (max-width: 600px) {
+    #sanad-fab { left: 12px; bottom: 14px; padding: 10px 14px; font-size: .86rem; }
+    #sanad-drawer { left: 12px; bottom: 68px; width: calc(100vw - 24px); max-height: 74vh; }
+  }
+  body { padding-bottom: 76px; }
+  @media print { #sanad-fab, #sanad-drawer { display: none !important; } body { padding-bottom: 0; } }
+</style>
+
+<button id="sanad-fab" type="button" aria-label="افتح المساعد الذكي سند برو">
+  <span class="sanad-dot"></span>
+  <span>💬 سند برو</span>
+</button>
+
+<div id="sanad-drawer" class="sanad-hidden" role="dialog" aria-label="المساعد الذكي سند برو">
+  <div class="sanad-head">
+    <div>
+      <div class="sanad-title">✨ سند برو <span style="font-size:.72rem;background:rgba(255,255,255,.18);padding:2px 8px;border-radius:999px">مساعدك الذكي</span></div>
+      <div class="sanad-sub" id="sanad-mode-label">مساعد منصة رياضيات برو الفوري</div>
+    </div>
+    <button type="button" class="sanad-close" id="sanad-close" aria-label="إغلاق">×</button>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 12px;background:#eef2ff;border-bottom:1px solid #cbd5e1;font-size:.76rem;font-weight:700;color:#1e1b4b;"><span>🧠 وضع التلميح السقراطي (تدرّج قبل الحل)</span><button type="button" id="sanad-socratic-toggle" style="border:1px solid #94a3b8;background:#fff;color:#1e1b4b;border-radius:999px;padding:2px 10px;font-family:inherit;font-size:.74rem;font-weight:800;cursor:pointer;">إيقاف</button></div>
+  <div class="sanad-msgs" id="sanad-msgs"></div>
+  <div class="sanad-chips" id="sanad-chips"></div>
+  <form class="sanad-form" id="sanad-form">
+    <input id="sanad-input" type="text" placeholder="اسأل سند برو عن المنصة أو أي معيار..." maxlength="500" autocomplete="off" />
+    <button id="sanad-send" type="submit">إرسال</button>
+  </form>
+</div>
+
+<script>
+(function() {
+  var QUICK = ["ما الفرق بين رياضيات 1 و 2؟", "كيف أفعل كود سلة؟", "ما أعلى معايير قياس وزناً؟", "كيف أفتح الدليل البصري PDF؟"];
+  var LOCAL_KB = [{"keys": ["الفرق", "مسار", "1", "2", "ابتدائي", "متوسط", "ثانوي"], "answer": "تضم منصة «رياضيات برو» مسارين مستقلين تماماً:\n• **الرياضيات 1 (ابتدائي/متوسط):** 11 معياراً (6.3.1–6.3.11) وأكوادها تبدأ بـ MATH1- مع دليل بصري 24 صفحة.\n• **الرياضيات 2 (ثانوي):** 12 معياراً (6.4.1–6.4.12 يشمل التفاضل والتكامل والمصفوفات والقطوع) وأكوادها تبدأ بـ MATH2- مع دليل بصري 26 صفحة."}, {"keys": ["تفعيل", "كود", "سلة", "اشتراك", "باقة", "باقات"], "answer": "بعد شراء باقتك من متجر سلة (14 يوماً محاولتان، 60 يوماً 5 محاولات، أو باقة الزملاء 90 يوماً)، يصلك كود التفعيل فوراً. اختر مسارك (رياضيات 1 أو 2) ← اضغط **تفعيل الاشتراك** ← أدخل اسمك والكود وتفتح لك المنصة بالكامل فوراً."}, {"keys": ["pdf", "دليل", "ملف", "بصري", "تكتيكي"], "answer": "الدليل البصري والتكتيكي PDF متاح حصرياً للمشتركين المفعّلين، ويُفتح تلقائياً فور إتمامك **المحاولة الأولى** ليربطك مباشرة بأرقام صفحات المعايير التي تحتاج فيها إلى تحسين."}, {"keys": ["وزن", "أوزان", "معايير", "قياس", "أهم"], "answer": "أعلى معايير قياس وزناً:\n• **الرياضيات 1:** الأعداد (15%)، الجبر (15%)، الهندسة (13%)، القياس (10%)، الإحصاء (10%).\n• **الرياضيات 2:** الجبر والمصفوفات (15%)، الهندسة والقطوع (14%)، التفاضل والتكامل (14%)، الأعداد المركبة (10%)، الإحصاء (10%)."}];
+  var fab = document.getElementById("sanad-fab");
+  var drawer = document.getElementById("sanad-drawer");
+  var closeBtn = document.getElementById("sanad-close");
+  var msgsEl = document.getElementById("sanad-msgs");
+  var chipsEl = document.getElementById("sanad-chips");
+  var formEl = document.getElementById("sanad-form");
+  var inputEl = document.getElementById("sanad-input");
+  var sendBtn = document.getElementById("sanad-send");
+  var modeEl = document.getElementById("sanad-mode-label");
+  var historyArr = [];
+  var busy = false;
+  var greeted = false;
+  var socraticMode = false;
+  var socBtn = document.getElementById("sanad-socratic-toggle");
+  if (socBtn) {
+    socBtn.addEventListener("click", function() {
+      socraticMode = !socraticMode;
+      socBtn.textContent = socraticMode ? "مفعّل ✓" : "إيقاف";
+      socBtn.style.background = socraticMode ? "#059669" : "#fff";
+      socBtn.style.color = socraticMode ? "#fff" : "#1e1b4b";
+      socBtn.style.borderColor = socraticMode ? "#059669" : "#94a3b8";
+    });
+  }
+
+  function getVisitorId() {
+    try {
+      var id = localStorage.getItem("sanad_vid_v1");
+      if (!id) {
+        id = "V" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        localStorage.setItem("sanad_vid_v1", id);
+      }
+      return id;
+    } catch (e) { return "Vguest"; }
+  }
+
+  function escHtml(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function formatReply(txt) {
+    var safe = escHtml(txt);
+    safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    safe = safe.replace(/\n/g, "<br>");
+    return safe;
+  }
+
+  function addMsg(role, text) {
+    var d = document.createElement("div");
+    d.className = "sanad-msg " + role;
+    d.innerHTML = role === "bot" ? formatReply(text) : escHtml(text);
+    msgsEl.appendChild(d);
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+    return d;
+  }
+
+  function localMatch(q, isSub) {
+    var low = String(q || "").toLowerCase();
+    for (var i = 0; i < LOCAL_KB.length; i++) {
+      for (var j = 0; j < LOCAL_KB[i].keys.length; j++) {
+        if (low.indexOf(LOCAL_KB[i].keys[j]) !== -1) return LOCAL_KB[i].answer;
+      }
+    }
+    if (isSub) {
+      return "أنا «سند برو» في وضع المعاينة المحلية. بعد ربط المنصة بـ Google Apps Script وضبط مفتاح Gemini API، سأجيبك بشرح علمي مفصل ومخصص لكل معيار ومسألة!";
+    }
+    return "أهلاً بك في «سند برو»! يمكنك سؤالي عن الباقات، طريقة التفعيل عبر سلة، أوزان معايير قياس، أو الدليل البصري PDF. وبعد تفعيل كود الاشتراك أتحول لمعلمك الخصوصي لشرح المعايير والأسئلة.";
+  }
+
+  function refreshModeLabel(remaining) {
+    var code = "";
+    try { code = (window.__SANAD_CTX__ ? window.__SANAD_CTX__().code : ''); } catch (e) {}
+    if (code) {
+      modeEl.textContent = "وضع المشترك المفعّل" + (typeof remaining === "number" ? " • متبقي " + remaining + " سؤال" : " • شرح ومعايير قياس");
+    } else {
+      modeEl.textContent = "وضع الزائر • استفسارات المنصة والباقات" + (typeof remaining === "number" ? " (" + remaining + ")" : "");
+    }
+  }
+
+  function initChips() {
+    chipsEl.innerHTML = "";
+    QUICK.forEach(function(q) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "sanad-chip";
+      b.textContent = q;
+      b.addEventListener("click", function() { sendQuestion(q); });
+      chipsEl.appendChild(b);
+    });
+  }
+
+  function openDrawer() {
+    drawer.classList.remove("sanad-hidden");
+    refreshModeLabel();
+    if (!greeted) {
+      greeted = true;
+      addMsg("bot", "حياك الله! أنا **سند برو**، مساعدك الذكي في منصة رياضيات برو. اسألني عن أي استفسار داخل المنصة، الباقات، أو معايير الرخصة المهنية وسأجيبك فوراً.");
+      initChips();
+    }
+    setTimeout(function() { inputEl.focus(); }, 120);
+  }
+
+  fab.addEventListener("click", function() {
+    if (drawer.classList.contains("sanad-hidden")) openDrawer();
+    else drawer.classList.add("sanad-hidden");
+  });
+  closeBtn.addEventListener("click", function() { drawer.classList.add("sanad-hidden"); });
+
+  async function sendQuestion(text) {
+    var q = String(text || "").trim();
+    if (!q || busy) return;
+    busy = true;
+    sendBtn.disabled = true;
+    inputEl.value = "";
+    addMsg("user", q);
+    var waitEl = addMsg("bot", "جاري التفكير...");
+
+    var code = "", trackLabel = "", apiUrl = "", isLive = false;
+    try { code = (window.__SANAD_CTX__ ? window.__SANAD_CTX__().code : ''); } catch (e) {}
+    try { trackLabel = (window.__SANAD_CTX__ ? window.__SANAD_CTX__().track : ''); } catch (e) {}
+    try { apiUrl = (window.__SANAD_CTX__ ? window.__SANAD_CTX__().apiUrl : ''); } catch (e) {}
+    try { isLive = Boolean((window.__SANAD_CTX__ ? window.__SANAD_CTX__().isLive : false)); } catch (e) {}
+
+    var hasLiveEndpoint = isLive && apiUrl && apiUrl.indexOf("PASTE_") === -1 && apiUrl.indexOf("https://") === 0;
+    if (!hasLiveEndpoint) {
+      setTimeout(function() {
+        var ans = localMatch(q, Boolean(code));
+        waitEl.innerHTML = formatReply(ans);
+        historyArr.push({ role: "user", text: q }, { role: "assistant", text: ans });
+        busy = false; sendBtn.disabled = false;
+      }, 350);
+      return;
+    }
+
+    try {
+      var ctrl = new AbortController();
+      var tm = setTimeout(function() { ctrl.abort(); }, 22000);
+      var res = await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "sanad_chat",
+          message: q,
+          code: code,
+          trackLabel: trackLabel,
+          visitorId: getVisitorId(),
+          socratic: socraticMode,
+          history: historyArr.slice(-4)
+        }),
+        signal: ctrl.signal
+      });
+      clearTimeout(tm);
+      var data = await res.json();
+      var reply = (data && data.ok && data.reply) ? data.reply : localMatch(q, Boolean(code));
+      waitEl.innerHTML = formatReply(reply);
+      if (data && typeof data.remaining === "number") refreshModeLabel(data.remaining);
+      historyArr.push({ role: "user", text: q }, { role: "assistant", text: reply });
+    } catch (err) {
+      var fb = localMatch(q, Boolean(code));
+      waitEl.innerHTML = formatReply(fb);
+    } finally {
+      busy = false;
+      sendBtn.disabled = false;
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+    }
+  }
+
+  formEl.addEventListener("submit", function(e) {
+    e.preventDefault();
+    sendQuestion(inputEl.value);
+  });
+})();
+</script>
+
+
+<script>
+(function() {
+  var CAL_BRAND = "منصة رياضيات برو | Math Pro";
+  var CAL_URL = "https://abuazoooz2009-ai.github.io/math-pro/";
+  var CAL_SLUG = "math_pro";
+  var CAL_QUOTES = ["15 دقيقة اليوم تصنع الفارق — ابدأ بسؤالين علاجيين في رياضيات برو 🎯", "راجع بطاقاتك المستحقة اليوم في خزنة التكرار المتباعد (1–3–7 أيام) 🔁", "إغلاق معيار واحد مرتفع الوزن يرفع درجتك في قياس +5 نقاط فوراً 📈", "تذكّر قاعدة قياس الذهبية: استبعد مشتتين أولاً قبل اختيار الإجابة ⚡", "صفحة واحدة من الدليل البصري PDF اليوم تختصر ساعة حفظ ليلة الاختبار 📘", "استمر! كل خطأ تصححه اليوم هو درجة مضمونة في قاعة الاختبار 🏆", "جرّب سؤالاً واحداً مع «سند برو» بوضع التلميح السقراطي لتثبيت الفهم 🧠", "المعيار المتقن لا يُنسى — راجع أخطاء الثقة المفرطة الآن 🔥", "أنت أقرب لرتبة متقدم 70+ وخبير 80+ مما تتخيل — 15 دقيقة فقط 🚀", "خض 5 أسئلة علاجية الآن لتغلق فجوة جديدة باللون الأخضر ✅", "هدوؤك مع المؤقت مهارة تُكتسب بالتدريب اليومي المتقطع ⏱️", "تدرّب على التناسب أو الدوال أو التفاضل اليوم وسترى القفزة في محاولتك القادمة 📐", "الثبات اليومي البسيط يهزم المذاكرة المكدسة ليلة الاختبار دائماً 🌟", "استعد لمحاولتك القادمة — راجع ورقة مفاتيح الحل السريع في 5 دقائق 🔑"];
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function fmtIcsLocal(d) {
+    return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "T" + pad2(d.getHours()) + pad2(d.getMinutes()) + "00";
+  }
+  function escIcs(s) {
+    return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  }
+
+  function getPrefs() {
+    var tEl = document.getElementById("cal-rem-time");
+    var dEl = document.getElementById("cal-rem-days");
+    var fEl = document.getElementById("cal-rem-freq");
+    var tv = (tEl && tEl.value) ? tEl.value : "20:00";
+    var parts = tv.split(":");
+    return {
+      hour: isNaN(parseInt(parts[0], 10)) ? 20 : parseInt(parts[0], 10),
+      minute: isNaN(parseInt(parts[1], 10)) ? 0 : parseInt(parts[1], 10),
+      days: Number((dEl && dEl.value) ? dEl.value : 14),
+      freq: (fEl && fEl.value) ? fEl.value : "daily"
+    };
+  }
+
+  function buildStudyDates(prefs) {
+    var list = [];
+    var cur = new Date();
+    cur.setHours(prefs.hour, prefs.minute, 0, 0);
+    if (cur.getTime() <= Date.now() + 60000) {
+      cur.setDate(cur.getDate() + 1);
+    }
+    var safety = 0;
+    while (list.length < prefs.days && safety < 90) {
+      safety++;
+      var dow = cur.getDay(); // 0=Sun..4=Thu, 5=Fri, 6=Sat
+      if (prefs.freq === "daily" || (dow >= 0 && dow <= 4)) {
+        list.push(new Date(cur.getTime()));
+      }
+      cur.setDate(cur.getDate() + 1);
+    }
+    return list;
+  }
+
+  var btnIcs = document.getElementById("btn-cal-ics");
+  var btnGcal = document.getElementById("btn-cal-gcal");
+  var statusEl = document.getElementById("cal-rem-status");
+
+  if (btnIcs) {
+    btnIcs.addEventListener("click", function() {
+      var prefs = getPrefs();
+      var dates = buildStudyDates(prefs);
+      var stamp = fmtIcsLocal(new Date());
+      var lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//" + CAL_SLUG + "//ETEC Study Reminders//AR",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:" + escIcs("تذكيرات " + CAL_BRAND + ((window.__SANAD_CTX__ && window.__SANAD_CTX__().track) ? " — " + window.__SANAD_CTX__().track : ""))
+      ];
+      dates.forEach(function(dt, idx) {
+        var end = new Date(dt.getTime() + 15 * 60000);
+        var q = CAL_QUOTES[idx % CAL_QUOTES.length];
+        var title = "🔔 اليوم " + (idx + 1) + ": " + q;
+        var desc = q + "\n\nادخل مباشرة لمتابعة خطتك وإغلاق نقاط الضعف في " + CAL_BRAND + ":\n" + CAL_URL;
+        lines.push("BEGIN:VEVENT");
+        lines.push("UID:" + CAL_SLUG + "-day" + (idx + 1) + "-" + Date.now() + "@etecpro");
+        lines.push("DTSTAMP:" + stamp);
+        lines.push("DTSTART:" + fmtIcsLocal(dt));
+        lines.push("DTEND:" + fmtIcsLocal(end));
+        lines.push("SUMMARY:" + escIcs(title));
+        lines.push("DESCRIPTION:" + escIcs(desc));
+        lines.push("URL:" + CAL_URL);
+        lines.push("BEGIN:VALARM");
+        lines.push("TRIGGER:-PT0M");
+        lines.push("ACTION:DISPLAY");
+        lines.push("DESCRIPTION:" + escIcs(title));
+        lines.push("END:VALARM");
+        lines.push("END:VEVENT");
+      });
+      lines.push("END:VCALENDAR");
+
+      var icsContent = lines.join("\r\n");
+      var blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = CAL_SLUG + "_reminders_" + prefs.days + "d.ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 4000);
+      if (statusEl) statusEl.textContent = "✅ تم تجهيز " + dates.length + " تذكيرات! افتح الملف لإضافتها لتقويم جوالك.";
+    });
+  }
+
+  if (btnGcal) {
+    btnGcal.addEventListener("click", function() {
+      var prefs = getPrefs();
+      var dates = buildStudyDates(prefs);
+      var dt = dates[0] || new Date();
+      var end = new Date(dt.getTime() + 15 * 60000);
+      var title = "🔔 جلسة المذاكرة اليومية (15 دقيقة) — " + CAL_BRAND;
+      var details = CAL_QUOTES[0] + "\n\nرابط الدخول المباشر للمنصة:\n" + CAL_URL;
+      var rrule = prefs.freq === "weekdays"
+        ? "RRULE:FREQ=WEEKLY;BYDAY=SU,MO,TU,WE,TH;COUNT=" + prefs.days
+        : "RRULE:FREQ=DAILY;COUNT=" + prefs.days;
+      var gUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+        "&text=" + encodeURIComponent(title) +
+        "&dates=" + fmtIcsLocal(dt) + "/" + fmtIcsLocal(end) +
+        "&details=" + encodeURIComponent(details) +
+        "&recur=" + encodeURIComponent(rrule);
+      var a = document.createElement("a");
+      a.href = gUrl;
+      a.target = "_blank";
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (statusEl) statusEl.textContent = "✅ تم فتح تقويم Google لحفظ التذكير المتكرر.";
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
