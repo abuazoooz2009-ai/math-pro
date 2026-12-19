@@ -28,6 +28,25 @@
     html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.65; overflow-x: hidden; }
     .math-expr { display: inline-block; direction: ltr; unicode-bidi: isolate; font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-weight: 700; color: #1e1b4b; background: #eef2ff; padding: 1px 6px; border-radius: 6px; font-size: 0.98em; }
     .opt-btn .math-expr { background: transparent; padding: 0 2px; color: inherit; font-weight: inherit; font-size: 1em; }
+    .cd-card { border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; color: #fff; box-shadow: 0 10px 28px rgba(15,23,42,.14); position: relative; overflow: hidden; }
+    .cd-setup { background: linear-gradient(135deg, #0f172a, #1e293b); border: 1px solid rgba(255,255,255,.12); }
+    .cd-phase-build { background: linear-gradient(135deg, #0f172a, #1e3a8a); }
+    .cd-phase-crunch { background: linear-gradient(135deg, #7c2d12, #b45309); }
+    .cd-phase-final { background: linear-gradient(135deg, #7f1d1d, #b91c1c); }
+    .cd-phase-day { background: linear-gradient(135deg, #064e3b, #047857); }
+    .cd-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .cd-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 800; background: rgba(255,255,255,.16); color: #fff; }
+    .cd-grid { display: grid; grid-template-columns: repeat(4, minmax(62px, 1fr)); gap: 8px; max-width: 420px; direction: ltr; margin: 10px 0 14px; }
+    .cd-box { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); border-radius: 12px; padding: 10px 6px; text-align: center; backdrop-filter: blur(4px); }
+    .cd-num { font-size: 1.55rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .cd-lbl { font-size: .72rem; opacity: .9; margin-top: 3px; font-weight: 700; }
+    .cd-quote { background: rgba(0,0,0,.22); border-right: 4px solid #fbbf24; border-radius: 10px; padding: 11px 14px; font-size: .92rem; font-weight: 700; line-height: 1.6; }
+    .cd-dose { margin-top: 9px; font-size: .82rem; color: #fef3c7; font-weight: 700; }
+    .cd-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    .cd-btn { border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.14); color: #fff; border-radius: 9px; padding: 5px 11px; font-size: .78rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .cd-btn:hover { background: rgba(255,255,255,.24); }
+    .cd-date-inp { padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.95); color: #0f172a; font-family: inherit; font-weight: 700; font-size: .9rem; }
+
     .container { max-width: 1020px; margin: 0 auto; padding: 16px; }
     header.topbar { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 16px rgba(30,27,75,.2); }
     .topbar-inner { max-width: 1020px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -273,6 +292,8 @@
         <button id="btn-start-exam" class="btn btn-amber" onclick="startProAttempt()">🚀 ابدأ المحاولة المحاكية الآن</button>
       </div>
     </div>
+    <div id="exam-countdown-card" class="cd-card cd-setup"></div>
+
 
     <div class="grid-3">
       <div class="card" style="cursor:pointer;" onclick="openVault()">
@@ -740,11 +761,159 @@
     return loadHistory().length > 0;
   }
 
+
+  // === LIVE EXAM COUNTDOWN & ADRENALINE MOTIVATOR (v4.5) ===
+  var __cdTimer = null;
+  var __cdMsgOffset = 0;
+  var __cdEditing = false;
+  var __cdQuotes = {
+    build: [
+      "🔥 كل معيار تتقنه اليوم هو درجات مضمونة في جيبك يوم الاختبار — لا تؤجل إنجاز اليوم!",
+      "🚀 المعلم الخبير لا ينتظر الأسبوع الأخير؛ استثمر هذا الوقت الذهبي لرفع درجتك فوق 70+ بثبات.",
+      "💪 الفرق بين 68 و 75 يبدأ من جلسة تركيز واحدة اليوم — افتح محاولة أو أغلق معياراً الآن!",
+      "🎯 الوقت معك الآن، حوّله إلى تفوّق ساحق: 25 دقيقة مركّزة اليوم تختصر عليك ساعات توتر لاحقاً.",
+      "⚡ كل خطأ تكتشفه هنا في المنصة هو فخ أنقذت نفسك منه في قاعة الرخصة المهنية!",
+      "🏆 هدفك ليس النجاح العادي، هدفك رتبة تليق بجهدك — ابدأ جولتك الآن واصنع الفارق."
+    ],
+    crunch: [
+      "🔥 دخلنا منطقة الحسم! كل ساعة الآن ترفع الأدرينالين وتقربك من قمة 70+ و 80+ — ركّز على المعايير الحمراء!",
+      "⚡ العدّ التنازلي يشتعل! أغلِق أعلى معيارين وزناً اليوم وشاهد قفزة درجتك المتوقعة فوراً.",
+      "💪 هذا هو وقت الأبطال: لا مجال للتشتت، خزنة أخطائك + التدريب العلاجي هما سلاحك الأسرع الآن!",
+      "🚀 أيام قليلة تفصلك عن لحظة الفخر — اضغط على نفسك اليوم لتخرج من القاعة مبتسماً!",
+      "🎯 كل بطاقة تتقنها في خزنة الأخطاء الآن تعني سؤالاً مضموناً أمامك في الاختبار الحقيقي.",
+      "🔥 الأدرينالين في أعلى مستوياته! حوّل الحماس إلى إنجاز: أنهِ محاولة محاكية بزمن حقيقي الآن."
+    ],
+    final: [
+      "🚨 آخر 72 ساعة — وضع القنص النهائي! ركّز فقط على خزنة الأخطاء والمفاتيح السريعة دون حشو جديد.",
+      "🔥 القاعة تقترب وأنت جاهز! راجع أخطاء الثقة المفرطة الآن لتضمن عدم تكرار أي فخ.",
+      "⚡ هدوء القناص + حماس البطل: 15 دقيقة في المفاتيح السريعة الآن تثبّت القوانين في ذاكرتك كالبرق!",
+      "🏆 ساعات وتقطف ثمرة تعبك! ثِق بتدريبك، راجع بطاقاتك المستحقة اليوم، ونم جيداً قبل الاختبار.",
+      "💪 لا تفتح مصادر مشتتة الآن — كل ما تحتاجه لتأكيد تفوّقك موجود هنا في خزنة أخطائك.",
+      "🔥 لحظة الحصاد أصبحت على بُعد ساعات! ادخل الاختبار بعقلية المنتصر."
+    ],
+    day: [
+      "🏆 يوم الحسم قد حان! توكّل على الله، تنفّس بعمق، واقرأ كل سؤال بهدوء القناص — فالُك 80+ بإذن الله!",
+      "🌟 أنت مستعد! تذكّر استراتيجية الاستبعاد الذكي ولا تتسرّع في الخيارات المتشابهة — بالتوفيق يا بطل!"
+    ]
+  };
+  function __cdKey() {
+    var c = ((state.session ? state.session.track + "_" + state.session.code : "")) || "guest";
+    return "etec_exam_date_" + c;
+  }
+  function __cdVisitKey() {
+    var c = ((state.session ? state.session.track + "_" + state.session.code : "")) || "guest";
+    return "etec_cd_visit_" + c;
+  }
+  function __cdNextVisitIdx() {
+    try {
+      var n = parseInt(localStorage.getItem(__cdVisitKey()) || "0", 10) || 0;
+      localStorage.setItem(__cdVisitKey(), String(n + 1));
+      return n;
+    } catch (e) { return 0; }
+  }
+  var __cdSessionSeed = null;
+  window.saveExamCountdownDate = function() {
+    var inp = document.getElementById("cd-date-input");
+    if (!inp || !inp.value) {
+      alert("يرجى اختيار تاريخ الاختبار أولاً.");
+      return;
+    }
+    try { localStorage.setItem(__cdKey(), inp.value); } catch (e) {}
+    __cdEditing = false;
+    renderExamCountdown(false);
+  };
+  window.editExamCountdownDate = function() {
+    __cdEditing = true;
+    renderExamCountdown(false);
+  };
+  window.clearExamCountdownDate = function() {
+    try { localStorage.removeItem(__cdKey()); } catch (e) {}
+    __cdEditing = false;
+    renderExamCountdown(false);
+  };
+  window.nextCdQuote = function() {
+    __cdMsgOffset++;
+    renderExamCountdown(false);
+  };
+  function renderExamCountdown(bumpVisit) {
+    var el = document.getElementById("exam-countdown-card");
+    if (!el) return;
+    if (__cdTimer) { clearInterval(__cdTimer); __cdTimer = null; }
+    if (bumpVisit || __cdSessionSeed === null) __cdSessionSeed = __cdNextVisitIdx();
+    var saved = "";
+    try { saved = localStorage.getItem(__cdKey()) || ""; } catch (e) {}
+    var todayIso = new Date().toISOString().slice(0, 10);
+    if (!saved || __cdEditing) {
+      el.className = "cd-card cd-setup";
+      el.innerHTML =
+        '<div class="cd-top"><span class="cd-pill">⏳ عدّاد يوم الاختبار • رياضيات برو</span></div>' +
+        '<div style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">متى موعد اختبارك الرسمي أو المتوقع؟</div>' +
+        '<div style="font-size:.84rem;color:#cbd5e1;margin-bottom:12px;">ضَع التاريخ هنا ليظهر لك العدّاد الحيّ بالأيام والساعات مع رسائل تحفيزية متجددة ترفع الأدرينالين في كل دخول!</div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">' +
+          '<input id="cd-date-input" class="cd-date-inp" type="date" min="' + todayIso + '" value="' + (saved || "") + '" />' +
+          '<button type="button" class="cd-btn" style="background:#f59e0b;border-color:#f59e0b;color:#0f172a;padding:8px 16px;font-size:.86rem;" onclick="saveExamCountdownDate()">🔥 تثبيت موعد الاختبار</button>' +
+          (saved ? '<button type="button" class="cd-btn" onclick="clearExamCountdownDate()">إلغاء التاريخ</button>' : '') +
+        '</div>';
+      return;
+    }
+    var parts = saved.split("-");
+    var targetTs = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 8, 0, 0).getTime();
+    function paintTick() {
+      var diff = targetTs - Date.now();
+      var totalHours = Math.floor(diff / 3600000);
+      var days = Math.max(0, Math.floor(diff / 86400000));
+      var hrs = Math.max(0, Math.floor((diff % 86400000) / 3600000));
+      var mins = Math.max(0, Math.floor((diff % 3600000) / 60000));
+      var secs = Math.max(0, Math.floor((diff % 60000) / 1000));
+      var phase = "build", badge = "🔵 مرحلة التأسيس والزخم", cls = "cd-phase-build";
+      if (diff <= 0) { phase = "day"; badge = "🏆 يوم الحسم — بالتوفيق!"; cls = "cd-phase-day"; }
+      else if (totalHours <= 72) { phase = "final"; badge = "🚨 آخر 72 ساعة — وضع القنص النهائي!"; cls = "cd-phase-final"; }
+      else if (days <= 14) { phase = "crunch"; badge = "🔥 مرحلة الحسم ورفع الأدرينالين"; cls = "cd-phase-crunch"; }
+      var pool = __cdQuotes[phase];
+      var qTxt = pool[(__cdSessionSeed + __cdMsgOffset) % pool.length];
+      var vLen = ((loadVault().length)) || 0;
+      var dose = "";
+      if (diff > 0) {
+        var perDay = vLen > 0 ? Math.max(1, Math.ceil(vLen / Math.max(1, days))) : 0;
+        dose = vLen > 0
+          ? "🎯 جرعتك اليومية المقترحة: أتقِن " + perDay + " بطاقة من خزنة أخطائك (" + vLen + " بطاقة) + تدريب علاجي على أضعف معيار."
+          : "🎯 جرعتك اليومية المقترحة: أنهِ محاولة محاكية كاملة أو راجع معياراً واحداً من المفاتيح السريعة اليوم.";
+      }
+      el.className = "cd-card " + cls;
+      el.innerHTML =
+        '<div class="cd-top">' +
+          '<span class="cd-pill">' + badge + '</span>' +
+          '<span style="font-size:.8rem;opacity:.92;font-weight:700;">📅 موعد اختبارك: ' + saved + '</span>' +
+        '</div>' +
+        (diff > 0
+          ? '<div class="cd-grid">' +
+              '<div class="cd-box"><div class="cd-num">' + days + '</div><div class="cd-lbl">يوم</div></div>' +
+              '<div class="cd-box"><div class="cd-num">' + (hrs < 10 ? "0" + hrs : hrs) + '</div><div class="cd-lbl">ساعة</div></div>' +
+              '<div class="cd-box"><div class="cd-num">' + (mins < 10 ? "0" + mins : mins) + '</div><div class="cd-lbl">دقيقة</div></div>' +
+              '<div class="cd-box"><div class="cd-num">' + (secs < 10 ? "0" + secs : secs) + '</div><div class="cd-lbl">ثانية</div></div>' +
+            '</div>'
+          : '<div style="font-size:1.25rem;font-weight:900;margin:8px 0 12px;">🎉 حانت لحظة التتويج — توكّل على الله!</div>') +
+        '<div class="cd-quote">' + qTxt + '</div>' +
+        (dose ? '<div class="cd-dose">' + dose + '</div>' : '') +
+        '<div class="cd-actions">' +
+          '<button type="button" class="cd-btn" onclick="nextCdQuote()">🔄 جرعة تحفيز أخرى</button>' +
+          '<button type="button" class="cd-btn" onclick="editExamCountdownDate()">✏️ تعديل التاريخ</button>' +
+        '</div>';
+    }
+    paintTick();
+    __cdTimer = setInterval(function() {
+      if (!document.getElementById("exam-countdown-card")) { clearInterval(__cdTimer); return; }
+      var v = document.getElementById("view-dashboard");
+      if (v && !v.classList.contains("hidden")) paintTick();
+    }, 1000);
+  }
+
   function openDashboard() {
     var tr = curTrack();
     $("btn-logout").classList.remove("hidden");
     $("dash-track-badge").textContent = (tr.id === "m1" ? "📐 " : "∫ ") + tr.name_ar;
     $("dash-welcome").textContent = "أهلاً بك، " + state.session.name;
+    renderExamCountdown(true);
     var rem = Math.max(0, state.session.maxAttempts - state.session.usedAttempts);
     $("dash-meta").textContent = "الكود: " + state.session.code + " • المحاولات المتبقية: " + rem + " من " + state.session.maxAttempts;
     $("vault-count").textContent = loadVault().length;
