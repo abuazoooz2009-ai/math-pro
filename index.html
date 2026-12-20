@@ -60,6 +60,17 @@
       .cd-num { font-size: 1.3rem; }
     }
 
+    
+    .tour-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.74); z-index: 985; display: flex; align-items: center; justify-content: center; padding: 14px; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    .tour-backdrop.hidden { display: none !important; }
+    .tour-card { background: #fff; color: #0f172a; border-radius: 20px; width: 100%; max-width: 520px; max-height: 88vh; max-height: 88dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 22px 20px 18px; box-shadow: 0 24px 64px rgba(0,0,0,.38); text-align: right; }
+    .tour-dots { display: flex; gap: 6px; justify-content: center; margin: 14px 0 16px; }
+    .tour-dot { width: 8px; height: 8px; border-radius: 999px; background: #cbd5e1; transition: all .2s; }
+    .tour-dot.active { width: 24px; background: #0f766e; }
+    .tour-icon { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 1.7rem; margin: 0 auto 10px; background: linear-gradient(135deg, #eef2ff, #ccfbf1); }
+    .tour-step-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .74rem; font-weight: 800; background: #f1f5f9; color: #334155; margin-bottom: 8px; }
+    .tour-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+
     .arc-miss { border: 1px solid #fecaca; border-right: 4px solid #dc2626; background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
 
 
@@ -130,6 +141,26 @@
     .price-num { font-size: 1.7rem; font-weight: 900; color: var(--navy); margin: 6px 0; }
     .flashcard { background: #fff; border: 2px solid var(--indigo); border-radius: 16px; padding: 20px; min-height: 150px; cursor: pointer; }
     @media print { * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+  
+    /* v5.0 Unified Learning-Science Suite (Studio, Tutor, Answer-Change, If-Then, Smart Notebook) */
+    .v5-studio-card { margin-top: 14px; border-right: 4px solid #0f766e; background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%); }
+    .v5-chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+    .v5-mast-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: .74rem; font-weight: 800; border: 1px solid #cbd5e1; background: #fff; color: #334155; }
+    .v5-mast-1 { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .v5-mast-2 { background: #dbeafe; border-color: #3b82f6; color: #1e40af; }
+    .v5-mast-3 { background: #dcfce7; border-color: #10b981; color: #065f46; }
+    .v5-modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, .68); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); z-index: 982; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .v5-modal-overlay.hidden { display: none !important; }
+    .v5-modal-box { background: #fff; color: #0f172a; width: 100%; max-width: 680px; max-height: 88dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; border-radius: 18px; padding: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); border: 1px solid #e2e8f0; }
+    .v5-rich-fb { margin-top: 10px; padding: 12px; border-radius: 12px; background: #f8fafc; border: 1px solid #cbd5e1; font-size: .86rem; line-height: 1.7; text-align: right; }
+    .v5-rule-box { margin-top: 8px; padding: 8px 11px; border-radius: 10px; background: #fefce8; border-right: 3px solid #d97706; font-size: .83rem; color: #713f12; font-weight: 700; }
+    .v5-dist-box { margin-top: 8px; padding: 8px 11px; border-radius: 10px; background: #fff; border: 1px dashed #cbd5e1; font-size: .82rem; color: #334155; }
+    .v5-fb-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+    .v5-ifthen-bar { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: #fff; border: 1.5px solid #c7d2fe; }
+    .v5-changes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    .v5-chg-pill { padding: 8px; border-radius: 10px; text-align: center; font-size: .8rem; font-weight: 800; }
+    @media (max-width: 640px) { .v5-changes-grid { grid-template-columns: 1fr; } }
+
   </style>
 </head>
 <body>
@@ -305,10 +336,53 @@
           <h2 id="dash-welcome" style="margin:8px 0 4px;">مرحباً بك</h2>
           <div id="dash-meta" style="font-size:.86rem;color:#e2e8f0;"></div>
         </div>
-        <button id="btn-start-exam" class="btn btn-amber" onclick="startProAttempt()">🚀 ابدأ المحاولة المحاكية الآن</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button id="btn-start-exam" class="btn btn-amber" onclick="startProAttempt()">🚀 ابدأ المحاولة المحاكية الآن</button><button type="button" class="btn btn-outline btn-sm" style="color:#fff;border-color:rgba(255,255,255,.35);" onclick="openOnboardingTour()">🧭 جولة سريعة</button></div>
       </div>
     </div>
     <div id="exam-countdown-card" class="cd-card cd-setup"></div>
+
+    <div class="card v5-studio-card" id="v5-studio-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0 0 4px;font-size:1.04rem;color:#0f172a;">🎯 استوديو التدريب الذكي (وضع المذاكرة الفورية وتحدي الإتقان)</h3>
+          <p style="margin:0;font-size:.83rem;color:#475569;">درّب نفسك بجرعات قصيرة متداخلة مع شرح فوري بعد كل سؤال — منفصل تماماً عن محاولاتك الرسمية ولا يستهلكها.</p>
+        </div>
+        <button type="button" class="btn btn-sm" style="background:#0f172a;color:#fff;border:none;" onclick="v5OpenNotebook()">📓 كراستي الذكية (<span id="v5-nb-count">0</span>)</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button type="button" class="btn btn-sm" style="background:#0f766e;color:#fff;border:none;" onclick="v5StartMasteryChallenge()">⚡ تحدي الإتقان اليومي (6 أسئلة متداخلة)</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="v5QuickLaunch('missed','tutor',10)">🔁 مراجعة أخطائي (شرح فوري)</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="v5QuickLaunch('flagged','tutor',10)">⭐ الأسئلة المميزة بنجمة</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;align-items:end;padding-top:10px;border-top:1px dashed #99f6e4;">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:.78rem;font-weight:700;color:#334155;">
+          مصدر الأسئلة
+          <select id="v5-b-filter" style="padding:7px 9px;border:1.5px solid #cbd5e1;border-radius:9px;background:#fff;font-family:inherit;font-size:.84rem;">
+            <option value="all">كل الأسئلة المتاحة</option>
+            <option value="missed">أخطائي السابقة فقط</option>
+            <option value="flagged">المميزة بنجمة فقط</option>
+          </select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:.78rem;font-weight:700;color:#334155;">
+          نمط الجلسة
+          <select id="v5-b-mode" style="padding:7px 9px;border:1.5px solid #cbd5e1;border-radius:9px;background:#fff;font-family:inherit;font-size:.84rem;">
+            <option value="tutor">🎓 مذاكرة فورية (Tutor)</option>
+            <option value="timed">⏱️ سبرنت زمني سريع</option>
+          </select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:.78rem;font-weight:700;color:#334155;">
+          عدد الأسئلة
+          <select id="v5-b-count" style="padding:7px 9px;border:1.5px solid #cbd5e1;border-radius:9px;background:#fff;font-family:inherit;font-size:.84rem;">
+            <option value="5">5 أسئلة (6 دقائق)</option>
+            <option value="10" selected>10 أسئلة (12 دقيقة)</option>
+            <option value="15">15 سؤالاً (18 دقيقة)</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn-sm" style="background:#1e3a8a;color:#fff;border:none;height:38px;" onclick="v5StartCustomSession()">🚀 ابدأ الجلسة</button>
+      </div>
+      <div id="v5-mastery-strip" class="v5-chip-row" style="margin-top:10px;"></div>
+    </div>
+
 
 
     <div class="grid-3">
@@ -338,6 +412,23 @@
           <p style="margin:0;font-size:.83rem;color:#475569;">اختر وقتك المفضل لتصلك إشعارات يومية من تقويم جوالك بعبارات تحفيزية متجددة ورابط الدخول المباشر للمنصة (آيفون / أندرويد / سامسونج — مجاناً).</p>
         </div>
       </div>
+      
+      <div class="v5-ifthen-bar">
+        <div style="font-size:.82rem;font-weight:800;color:#1e1b4b;margin-bottom:6px;">🎯 خطة «إذا… فإن» اليومية (تُدرج تلقائياً داخل تذكير تقويم جوالك)</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+          <select id="v5-ifthen-preset" onchange="v5ApplyIfThenPreset(this.value)" style="flex:1;min-width:200px;padding:7px 9px;border:1.5px solid #c7d2fe;border-radius:9px;background:#f8fafc;font-family:inherit;font-size:.82rem;color:#0f172a;">
+            <option value="">اختر قاعدة جاهزة أو اكتب خطتك أدناه...</option>
+            <option value="إذا انتهيت من صلاة العشاء، فسأحل 10 أسئلة متداخلة وأراجع خزنة الأخطاء">إذا انتهيت من صلاة العشاء ← 10 أسئلة + خزنة الأخطاء</option>
+            <option value="إذا وصلت المنزل بعد الدوام وأخذت استراحة، فسأخوض تحدي الإتقان اليومي (6 أسئلة)">بعد الدوام مباشرة ← تحدي الإتقان اليومي (6 أسئلة)</option>
+            <option value="إذا شربت قهوة الصباح، فسأراجع 5 بطاقات من خزنة الأخطاء وقاعدتين من كراستي">مع قهوة الصباح ← 5 بطاقات من الخزنة + كراستي</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <input id="v5-ifthen-input" type="text" maxlength="160" placeholder="مثال: إذا انتهيت من العشاء، فسأحل 10 أسئلة بوضع المذاكرة الفورية..." style="flex:1;min-width:210px;padding:7px 10px;border:1.5px solid #cbd5e1;border-radius:9px;font-family:inherit;font-size:.83rem;" />
+          <button type="button" class="btn btn-sm" style="background:#4338ca;color:#fff;border:none;" onclick="v5SaveIfThen()">💾 حفظ الخطة</button>
+        </div>
+      </div>
+
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:12px;">
         <label style="display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:700;color:#334155;">
           ⏰ الوقت المفضل يومياً
@@ -924,12 +1015,615 @@
     }, 1000);
   }
 
+
+  // === FIRST-LOGIN INTERACTIVE 5-STEP ONBOARDING TOUR (v4.8) ===
+  var __tourStep = 0;
+  var __tourSteps = [
+    {
+      icon: "⏳",
+      tag: "الخطوة 1 من 5 • نقطة الانطلاق",
+      title: "اضبط موعد اختبارك وابدأ التشخيص",
+      body: "ابدأ بتثبيت تاريخ اختبارك في بطاقة «عدّاد يوم الاختبار» أعلى اللوحة لتفعيل العدّاد الحي ورسائل رفع الأدرينالين اليومية، ثم اضغط «بدء المحاولة» لتشخيص مستواك الحقيقي وفتح الدليل البصري.",
+      tip: "💡 المحاولة الأولى تشخّص كل المعايير، والمحاولات التالية تتكيّف تلقائياً للتركيز على فجواتك."
+    },
+    {
+      icon: "🎯",
+      tag: "الخطوة 2 من 5 • داخل المحاكي",
+      title: "استخدم أدوات القناص أثناء الحل",
+      body: "داخل الاختبار ستجد 3 أدوات احترافية: زر الشطب (×) لاستبعاد الخيارات الخاطئة، ومقياس الثقة (متأكد / متردد / تخمين) لكشف «أخطاء الثقة المفرطة»، وزر التمييز للعودة للسؤال قبل التسليم.",
+      tip: "💡 اختيار درجة يقينك اختياري، لكنه يكشف لك الفخاخ التي تظن نفسك واثقاً فيها!"
+    },
+    {
+      icon: "🔐",
+      tag: "الخطوة 3 من 5 • خزنة الأخطاء والرحلة",
+      title: "خزنة الأخطاء وأرشيف رحلة تعلّمك",
+      body: "كل سؤال تخطئ فيه يُحفظ تلقائياً في «خزنة أخطائي» كبطاقة قلب ذكية بنظام التكرار المتباعد (1–3–7 أيام)، ويمكنك في أي وقت الضغط على أي محاولة سابقة في لوحتك لفتح تقريرها ومعرفة تطورك.",
+      tip: "💡 راجع بطاقات الخزنة المستحقة يومياً في 5 دقائق لتثبيت القوانين والمفاهيم."
+    },
+    {
+      icon: "📘",
+      tag: "الخطوة 4 من 5 • الدليل والتدريب العلاجي",
+      title: "الدليل البصري والتدريب العلاجي والمنبّه",
+      body: "فور إتمام المحاولة الأولى يُفتح لك «الدليل البصري التكتيكي PDF» مع أرقام صفحات معاييرك الضعيفة، إضافة للتدريب العلاجي المركّز وزر «إضافة تذكيرات يومية لتقويم الجوال».",
+      tip: "💡 لا تذاكر كل شيء عشوائياً — ابدأ دائماً بالمعايير الحمراء الأعلى وزناً!"
+    },
+    {
+      icon: "💬",
+      tag: "الخطوة 5 من 5 • مساعدك الذكي",
+      title: "تعرّف على «سند برو» معلمك الخاص",
+      body: "الزر العائم «💬 سند برو» أسفل يسار الشاشة يرافقك دائماً؛ اسأله عن أي قانون أو مفهوم صعب، أو فعّل «وضع التلميح السقراطي» ليعطيك تلميحاً ذكياً يدربك على الوصول للحل بنفسك.",
+      tip: "🚀 أنت الآن جاهز تماماً للانطلاق نحو 70+ و 80+ في رياضيات برو!"
+    }
+  ];
+  function __tourKey() {
+    var c = ((state.session ? state.session.track + "_" + state.session.code : "")) || "guest";
+    return "etec_tour_done_" + c;
+  }
+  window.openOnboardingTour = function() {
+    __tourStep = 0;
+    renderOnboardingTour();
+    var m = document.getElementById("onboarding-tour-modal");
+    if (m) m.classList.remove("hidden");
+  };
+  window.maybeStartOnboardingTour = function() {
+    try {
+      if (localStorage.getItem(__tourKey()) === "1") return;
+    } catch (e) { return; }
+    window.openOnboardingTour();
+  };
+  window.finishOnboardingTour = function() {
+    try { localStorage.setItem(__tourKey(), "1"); } catch (e) {}
+    var m = document.getElementById("onboarding-tour-modal");
+    if (m) m.classList.add("hidden");
+  };
+  window.stepOnboardingTour = function(delta) {
+    var nxt = __tourStep + delta;
+    if (nxt < 0) return;
+    if (nxt >= __tourSteps.length) { window.finishOnboardingTour(); return; }
+    __tourStep = nxt;
+    renderOnboardingTour();
+  };
+  function renderOnboardingTour() {
+    var body = document.getElementById("onboarding-tour-body");
+    if (!body) return;
+    var st = __tourSteps[__tourStep];
+    var dots = __tourSteps.map(function(_, i) {
+      return '<span class="tour-dot' + (i === __tourStep ? ' active' : '') + '"></span>';
+    }).join("");
+    var isLast = (__tourStep === __tourSteps.length - 1);
+    body.innerHTML =
+      '<div style="text-align:center;">' +
+        '<div class="tour-icon">' + st.icon + '</div>' +
+        '<span class="tour-step-tag">' + st.tag + '</span>' +
+        '<h3 style="margin:4px 0 8px;font-size:1.15rem;color:#0f172a;">' + st.title + '</h3>' +
+      '</div>' +
+      '<p style="margin:0 0 12px;font-size:.93rem;line-height:1.75;color:#334155;">' + st.body + '</p>' +
+      '<div style="padding:10px 12px;border-radius:11px;background:#f0fdfa;border:1px solid #99f6e4;font-size:.84rem;color:#0f766e;font-weight:700;">' + st.tip + '</div>' +
+      '<div class="tour-dots">' + dots + '</div>' +
+      '<div class="tour-foot">' +
+        '<button type="button" class="btn btn-outline btn-sm" onclick="finishOnboardingTour()">تخطي</button>' +
+        '<div style="display:flex;gap:8px;">' +
+          (__tourStep > 0 ? '<button type="button" class="btn btn-outline btn-sm" onclick="stepOnboardingTour(-1)">→ السابق</button>' : '') +
+          '<button type="button" class="btn btn-sm" style="background:#0f766e;color:#fff;border:none;" onclick="stepOnboardingTour(1)">' + (isLast ? '🚀 ابدأ الآن' : 'التالي ←') + '</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+
+  // ========= v5.0 UNIFIED LEARNING-SCIENCE ENGINE =========
+  window.__V5_ITEM_REG = window.__V5_ITEM_REG || {};
+  var __v5RegSeq = 0;
+  var __v5Studio = null;
+  var __v5StudioTimer = null;
+
+  function __v5ScopeKey(prefix) {
+    return prefix + "_" + ((state && state.session && state.session.code) ? (state.session.code + "_" + (state.session.track || "m1")) : "guest");
+  }
+  window.__v5DaysToExam = function() {
+    try {
+      var dStr = localStorage.getItem(__cdKey());
+      if (!dStr) return 999;
+      var parts = dStr.split("-");
+      if (parts.length !== 3) return 999;
+      var target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 23, 59, 59);
+      var diff = Math.ceil((target.getTime() - Date.now()) / 86400000);
+      return isNaN(diff) ? 999 : Math.max(0, diff);
+    } catch (e) { return 999; }
+  };
+  window.__v5SrNextDays = function(nextStage) {
+    var dl = window.__v5DaysToExam();
+    if (dl <= 3) return 1;
+    if (dl <= 7) return nextStage === 1 ? 2 : 3;
+    if (dl <= 14) return nextStage === 1 ? 2 : 4;
+    return nextStage === 1 ? 3 : 7;
+  };
+  window.__v5ExtractRule = function(q) {
+    if (q && q.examRule) return String(q.examRule).trim();
+    var fb = String((q && q.feedback) || "").replace(/\s+/g, " ").trim();
+    if (!fb) return "راجع المعيار المرتبط وتأكد من الكلمة المفتاحية في رأس السؤال.";
+    var cut = fb.split(/[؛.]/)[0].trim();
+    if (cut.length < 28 && fb.length > cut.length) cut = fb.slice(0, 155).trim();
+    return cut.length > 155 ? cut.slice(0, 152) + "..." : cut;
+  };
+  window.__v5RegItem = function(q, userIdx) {
+    var key = "v5r_" + (++__v5RegSeq);
+    var opts = (q && Array.isArray(q.options)) ? q.options : [];
+    var corIdx = (q && typeof q.correct === "number") ? q.correct : -1;
+    var corText = (corIdx >= 0 && opts[corIdx] !== undefined) ? opts[corIdx] : (q && (q.correctText || q.correctAns || q.answer) || "");
+    var uText = (typeof userIdx === "number" && userIdx >= 0 && opts[userIdx] !== undefined) ? opts[userIdx] : (q && q.userAns ? q.userAns : "لم تُجب");
+    window.__V5_ITEM_REG[key] = {
+      id: (q && q.id) ? q.id : key,
+      indicator: (q && (q.indicator || q.stdCode)) ? (q.indicator || q.stdCode) : "",
+      text: (q && q.text) ? q.text : "",
+      userText: uText,
+      correctText: corText,
+      feedback: (q && q.feedback) ? q.feedback : "",
+      rule: window.__v5ExtractRule(q)
+    };
+    return key;
+  };
+  window.v5AskSanadByKey = function(key) {
+    var it = window.__V5_ITEM_REG && window.__V5_ITEM_REG[key];
+    if (!it) return;
+    if (typeof window.__askSanadError === "function") {
+      window.__askSanadError(it.text, it.userText, it.correctText, it.feedback);
+    }
+  };
+  window.v5ClipRuleByKey = function(key) {
+    var it = window.__V5_ITEM_REG && window.__V5_ITEM_REG[key];
+    if (!it) return;
+    var nb = v5LoadNotebook();
+    var exists = nb.some(function(x) { return x.id === it.id; });
+    if (!exists) {
+      nb.unshift({ id: it.id, indicator: it.indicator, rule: it.rule, answer: it.correctText, date: new Date().toLocaleDateString("ar-SA") });
+      if (nb.length > 80) nb = nb.slice(0, 80);
+      v5SaveNotebook(nb);
+      toast("📓 تم حفظ قاعدة الاختبار في كراستي الذكية");
+    } else {
+      toast("✓ هذه القاعدة محفوظة مسبقاً في كراستي الذكية");
+    }
+    v5RefreshNotebookBadge();
+  };
+  window.__v5RenderRichFeedback = function(q, userIdx, showSanad) {
+    var key = window.__v5RegItem(q, userIdx);
+    var opts = (q && Array.isArray(q.options)) ? q.options : [];
+    var corIdx = (q && typeof q.correct === "number") ? q.correct : -1;
+    var letters = ["أ", "ب", "ج", "د"];
+    var distHtml = "";
+    if (opts.length >= 2 && corIdx >= 0) {
+      var rows = opts.map(function(o, oi) {
+        var isC = oi === corIdx;
+        var isU = oi === userIdx;
+        var customNote = (q.distractorNotes && q.distractorNotes[oi]) ? " — " + renderMathText(q.distractorNotes[oi]) : "";
+        if (isC) return '<div style="color:#065f46;font-weight:700;margin-bottom:3px;">✓ (' + letters[oi] + ') ' + renderMathText(o) + ' — الإجابة الصحيحة' + customNote + '</div>';
+        if (isU) return '<div style="color:#b91c1c;font-weight:700;margin-bottom:3px;">✕ (' + letters[oi] + ') ' + renderMathText(o) + ' — اختيارك (مشتّت غير مطابق للمعطيات)' + customNote + '</div>';
+        return '<div style="color:#64748b;margin-bottom:2px;">• (' + letters[oi] + ') ' + renderMathText(o) + ' — مشتّت مستبعد' + customNote + '</div>';
+      }).join("");
+      distHtml = '<div class="v5-dist-box"><div style="font-weight:800;color:#0f172a;margin-bottom:4px;">🔎 تحليل المشتتات الأربعة:</div>' + rows + '</div>';
+    }
+    var ruleTxt = window.__v5ExtractRule(q);
+    var actions = '<div class="v5-fb-actions">' +
+      '<button type="button" class="btn btn-outline btn-sm" style="font-size:.77rem;padding:4px 9px;" onclick="event.stopPropagation();v5ClipRuleByKey(&apos;' + key + '&apos;)">🔖 احفظ القاعدة في كراستي</button>' +
+      (showSanad ? '<button type="button" class="btn btn-sm" style="background:#0f766e;color:#fff;border:none;font-size:.77rem;padding:4px 10px;" onclick="event.stopPropagation();v5AskSanadByKey(&apos;' + key + '&apos;)">💬 لماذا أخطأت؟ اسأل سند برو</button>' : '') +
+      '</div>';
+    return '<div class="v5-rich-fb">' +
+      '<div><strong>التبرير العلمي:</strong> ' + renderMathText((q && q.feedback) || "") + '</div>' +
+      distHtml +
+      '<div class="v5-rule-box">📌 قاعدة الاختبار: ' + renderMathText(ruleTxt) + '</div>' +
+      actions + '</div>';
+  };
+
+  // Smart Notebook (localStorage + Pure-JS PDF Export)
+  function v5LoadNotebook() {
+    try { return JSON.parse(localStorage.getItem(__v5ScopeKey("etec_notebook")) || "[]"); } catch (e) { return []; }
+  }
+  function v5SaveNotebook(arr) {
+    try { localStorage.setItem(__v5ScopeKey("etec_notebook"), JSON.stringify(arr || [])); } catch (e) {}
+  }
+  function v5RefreshNotebookBadge() {
+    var el = document.getElementById("v5-nb-count");
+    if (el) el.textContent = v5LoadNotebook().length;
+  }
+  window.v5OpenNotebook = function() {
+    var nb = v5LoadNotebook();
+    var body = document.getElementById("v5-notebook-body");
+    if (!body) return;
+    if (!nb.length) {
+      body.innerHTML = '<div style="text-align:center;padding:24px 12px;color:#64748b;">كراستك الذكية فارغة حالياً.<br>اضغط زر <strong>«🔖 احفظ القاعدة في كراستي»</strong> أسفل أي سؤال لحفظ قاعدته في سطر واحد وتصديرها PDF لليلة الاختبار.</div>';
+    } else {
+      body.innerHTML = '<div style="font-size:.82rem;color:#475569;margin-bottom:10px;">تضم كراستك <strong>' + nb.length + '</strong> قاعدة مركزة (بصيغة سطر واحد تمنع تضخم الملاحظات):</div>' +
+        nb.map(function(it, idx) {
+          return '<div style="padding:10px 12px;border-radius:11px;background:#fefce8;border:1px solid #fde68a;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">' +
+            '<div><div style="font-size:.75rem;font-weight:800;color:#92400e;">معيار ' + esc(it.indicator || "عام") + ' • ' + esc(it.date || "") + '</div>' +
+            '<div style="font-size:.86rem;font-weight:700;color:#0f172a;margin-top:3px;">📌 ' + renderMathText(it.rule) + '</div></div>' +
+            '<button type="button" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:.72rem;" onclick="v5DeleteNotebookItem(' + idx + ')">حذف</button></div>';
+        }).join("");
+    }
+    var m = document.getElementById("v5-notebook-modal");
+    if (m) m.classList.remove("hidden");
+  };
+  window.v5DeleteNotebookItem = function(idx) {
+    var nb = v5LoadNotebook();
+    nb.splice(idx, 1);
+    v5SaveNotebook(nb);
+    v5RefreshNotebookBadge();
+    v5OpenNotebook();
+  };
+  window.v5ExportNotebookPdf = function() {
+    var nb = v5LoadNotebook();
+    if (!nb.length) { toast("أضف قاعدة واحدة على الأقل إلى كراستك الذكية قبل التصدير"); return; }
+    try {
+      var W = 1240, H = 1754;
+      var perPage = 12;
+      var pages = Math.ceil(nb.length / perPage);
+      var canvases = [];
+      var brandName = (curTrack() ? curTrack().name_ar : "رياضيات برو");
+      for (var p = 0; p < pages; p++) {
+        var cv = document.createElement("canvas");
+        cv.width = W; cv.height = H;
+        var ctx = cv.getContext("2d");
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, W, 155);
+        ctx.direction = "rtl"; ctx.textAlign = "right";
+        ctx.fillStyle = "#ffffff"; ctx.font = "bold 40px Tahoma, Arial, sans-serif";
+        ctx.fillText("كراستي الذكية — ملخص قواعد ليلة الاختبار", W - 70, 74);
+        ctx.fillStyle = "#5eead4"; ctx.font = "bold 24px Tahoma, Arial, sans-serif";
+        ctx.fillText(brandName + " • صفحة " + (p + 1) + " من " + pages + " (" + nb.length + " قاعدة)", W - 70, 122);
+        var slice = nb.slice(p * perPage, (p + 1) * perPage);
+        var y = 215;
+        slice.forEach(function(it, si) {
+          ctx.fillStyle = "#f8fafc"; ctx.fillRect(70, y - 34, W - 140, 108);
+          ctx.fillStyle = "#0f766e"; ctx.fillRect(W - 78, y - 34, 8, 108);
+          ctx.fillStyle = "#0f766e"; ctx.font = "bold 21px Tahoma, Arial, sans-serif";
+          ctx.fillText((p * perPage + si + 1) + ". معيار " + (it.indicator || "عام"), W - 96, y);
+          ctx.fillStyle = "#0f172a"; ctx.font = "23px Tahoma, Arial, sans-serif";
+          var txt = String(it.rule || "").slice(0, 120);
+          ctx.fillText(txt, W - 96, y + 40);
+          y += 124;
+        });
+        canvases.push(cv);
+      }
+      var blob = canvasPagesToPdfBlob(canvases);
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a"); a.href = url; a.download = "smart_notebook_math_pro.pdf"; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function() {{ URL.revokeObjectURL(url); }}, 4000);
+      toast("📄 تم تصدير ملخص كراستك الذكية PDF بنجاح");
+    } catch (err) {
+      toast("تعذّر إنشاء ملف PDF في هذا المتصفح");
+    }
+  };
+
+  // If-Then Implementation Intention
+  window.__v5GetIfThen = function() {
+    try { return localStorage.getItem(__v5ScopeKey("etec_ifthen")) || ""; } catch (e) { return ""; }
+  };
+  window.v5ApplyIfThenPreset = function(val) {
+    var inp = document.getElementById("v5-ifthen-input");
+    if (inp && val) inp.value = val;
+  };
+  window.v5SaveIfThen = function() {
+    var inp = document.getElementById("v5-ifthen-input");
+    var val = inp ? inp.value.trim() : "";
+    try { localStorage.setItem(__v5ScopeKey("etec_ifthen"), val); } catch (e) {}
+    toast(val ? "🎯 تم حفظ خطة «إذا… فإن» وستُدمج تلقائياً في تذكير الجوال" : "تم مسح خطة «إذا… فإن»");
+  };
+  function v5LoadIfThenUI() {
+    var inp = document.getElementById("v5-ifthen-input");
+    if (inp) inp.value = window.__v5GetIfThen();
+  }
+
+  // Answer-Change Telemetry Card + Drill-Down Modal
+  window.__v5RenderChangesSummary = function(chg) {
+    if (!chg) return "";
+    var totalChanged = (chg.w2r || 0) + (chg.r2w || 0) + (chg.w2w || 0);
+    if (totalChanged === 0) {
+      return '<div style="margin-top:8px;padding:9px 13px;border-radius:12px;background:#f8fafc;border-right:4px solid #64748b;font-size:.83rem;color:#334155;text-align:right;">' +
+        '<strong>🔄 محلل تغيير الإجابات:</strong> لم تغيّر أياً من اختياراتك الأولى في هذه المحاولة. تذكّر أن الأبحاث تثبت أن المراجعة الواعية عند الشك ترفع الدرجة غالباً.</div>';
+    }
+    window.__v5LastChanges = chg;
+    var net = (chg.w2r || 0) - (chg.r2w || 0);
+    var verdict = net > 0
+      ? "مراجعتك أنقذت <strong>+" + net + "</strong> درجة صافية (استمر في المراجعة الواعية!)."
+      : net < 0
+      ? "فقدت <strong>" + Math.abs(net) + "</strong> درجة بسبب التردد (صح ← خطأ). لا تغيّر إجابتك إلا بدليل علمي واضح."
+      : "تغييراتك متعادلة — راجع الأسئلة المتغيرة أدناه لتمييز التغيير المبني على دليل عن التردد.";
+    return '<div style="margin-top:8px;padding:11px 13px;border-radius:12px;background:#f8fafc;border-right:4px solid #0f766e;font-size:.84rem;color:#0f172a;text-align:right;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '<strong>🔄 محلل تغيير الإجابات (' + totalChanged + ' سؤالاً متغيراً):</strong>' +
+        '<button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px;font-size:.76rem;" onclick="v5OpenChangesModal()">🔍 استعراض الأسئلة المتغيرة</button>' +
+      '</div>' +
+      '<div class="v5-changes-grid">' +
+        '<div class="v5-chg-pill" style="background:#dcfce7;color:#065f46;">خطأ ← صح: ' + (chg.w2r || 0) + '</div>' +
+        '<div class="v5-chg-pill" style="background:#fee2e2;color:#991b1b;">صح ← خطأ: ' + (chg.r2w || 0) + '</div>' +
+        '<div class="v5-chg-pill" style="background:#fef3c7;color:#92400e;">خطأ ← خطأ: ' + (chg.w2w || 0) + '</div>' +
+      '</div>' +
+      '<div style="margin-top:7px;font-size:.81rem;color:#334155;">' + verdict + '</div></div>';
+  };
+  window.v5OpenChangesModal = function() {
+    var chg = window.__v5LastChanges;
+    var body = document.getElementById("v5-changes-body");
+    if (!body || !chg || !chg.items || !chg.items.length) return;
+    var letters = ["أ", "ب", "ج", "د"];
+    body.innerHTML = chg.items.map(function(it, i) {
+      var tag = it.type === "w2r" ? '<span style="background:#dcfce7;color:#065f46;padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:800;">✓ خطأ ← صح</span>'
+        : it.type === "r2w" ? '<span style="background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:800;">✕ صح ← خطأ</span>'
+        : '<span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:800;">↺ خطأ ← خطأ</span>';
+      return '<div style="padding:12px;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:10px;">' +
+        '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;"><strong>' + (i + 1) + '. ' + renderMathText(it.text) + '</strong>' + tag + '</div>' +
+        '<div style="font-size:.82rem;color:#475569;">اختيارك الأول: <strong>' + letters[it.firstChoice] + ') ' + renderMathText(it.options[it.firstChoice]) + '</strong> ← اختيارك النهائي: <strong>' + letters[it.finalChoice] + ') ' + renderMathText(it.options[it.finalChoice]) + '</strong></div>' +
+        window.__v5RenderRichFeedback(it, it.finalChoice, it.finalChoice !== it.correct) +
+      '</div>';
+    }).join("");
+    var m = document.getElementById("v5-changes-modal");
+    if (m) m.classList.remove("hidden");
+  };
+
+  // Zero-Leak Unlocked Question Pool + 4-Tier Standard Mastery + Tutor / Custom Studio + 6-Q Mastery Challenge
+  function v5LoadPool() {
+    try { return JSON.parse(localStorage.getItem(__v5ScopeKey("etec_pool")) || "[]"); } catch (e) { return []; }
+  }
+  function v5SavePool(arr) {
+    try { localStorage.setItem(__v5ScopeKey("etec_pool"), JSON.stringify((arr || []).slice(0, 260))); } catch (e) {}
+  }
+  window.v5SyncUnlockedPool = function(items, flagsMap, wrongMap) {
+    if (!Array.isArray(items) || !items.length) return;
+    var pool = v5LoadPool();
+    var byId = {};
+    pool.forEach(function(x) { byId[x.id] = x; });
+    items.forEach(function(q, qi) {
+      if (!q || !q.id || !Array.isArray(q.options)) return;
+      var cur = byId[q.id] || {
+        id: q.id, std: q.std || "", indicator: q.indicator || "", text: q.text || "",
+        options: q.options, correct: q.correct, feedback: q.feedback || "",
+        svg: q.svg || "", questionDiagram: q.questionDiagram || "", missed: false, flagged: false
+      };
+      if (wrongMap && (wrongMap[q.id] || wrongMap[qi])) cur.missed = true;
+      if (flagsMap && (flagsMap[q.id] || flagsMap[qi])) cur.flagged = true;
+      byId[q.id] = cur;
+    });
+    v5SavePool(Object.keys(byId).map(function(k) { return byId[k]; }));
+  };
+  function v5LoadMastery() {
+    try { return JSON.parse(localStorage.getItem(__v5ScopeKey("etec_mastery")) || "{}"); } catch (e) { return {}; }
+  }
+  function v5SaveMastery(m) {
+    try { localStorage.setItem(__v5ScopeKey("etec_mastery"), JSON.stringify(m || {})); } catch (e) {}
+  }
+  window.v5UpdateMasteryFromScores = function(stdScores) {
+    if (!stdScores) return;
+    var m = v5LoadMastery();
+    Object.keys(stdScores).forEach(function(sid) {
+      var pct = stdScores[sid] && typeof stdScores[sid].pct === "number" ? stdScores[sid].pct : 0;
+      var lvl = pct >= 85 ? 3 : pct >= 70 ? 2 : pct > 0 ? 1 : 0;
+      m[sid] = Math.max(m[sid] || 0, lvl);
+    });
+    v5SaveMastery(m);
+  };
+  window.v5RenderStudioDashboard = function() {
+    v5RefreshNotebookBadge();
+    v5LoadIfThenUI();
+    var stds = (curTrack() ? curTrack().standards : []);
+    var sel = document.getElementById("v5-b-filter");
+    if (sel && stds.length) {
+      // Keep base 3 options + add standards once
+      while (sel.options.length > 3) sel.remove(3);
+      stds.forEach(function(s) {
+        var op = document.createElement("option");
+        op.value = "std:" + s.id;
+        op.textContent = "معيار " + s.code + " — " + (s.title || "");
+        sel.appendChild(op);
+      });
+    }
+    var strip = document.getElementById("v5-mastery-strip");
+    if (strip && stds.length) {
+      var m = v5LoadMastery();
+      var lvlNames = ["لم يبدأ", "مألوف", "متقن", "خبير"];
+      strip.innerHTML = stds.map(function(s) {
+        var lv = m[s.id] || 0;
+        return '<span class="v5-mast-pill ' + (lv > 0 ? 'v5-mast-' + lv : '') + '">' + esc(s.code) + ': ' + lvlNames[lv] + '</span>';
+      }).join("");
+    }
+  };
+  function v5GetAvailablePool() {
+    var pool = v5LoadPool();
+    // Also merge any remedial bank currently in memory + preview seed (zero paid leaks)
+    var byId = {};
+    pool.forEach(function(q) { byId[q.id] = q; });
+    var remObj = (state && state.examRem ? state.examRem : {});
+    Object.keys(remObj || {}).forEach(function(sid) {
+      (remObj[sid] || []).forEach(function(q) {
+        if (q && q.id && !byId[q.id]) byId[q.id] = Object.assign({ std: sid, missed: false, flagged: false }, q);
+      });
+    });
+    ((curTrack() ? (curTrack().preview || []) : [])).forEach(function(q) {
+      if (q && q.id && !byId[q.id]) byId[q.id] = Object.assign({ missed: false, flagged: false }, q);
+    });
+    return Object.keys(byId).map(function(k) { return byId[k]; });
+  }
+  window.v5QuickLaunch = function(filter, mode, count) {
+    var all = v5GetAvailablePool();
+    var list = all.filter(function(q) {
+      if (filter === "missed") return !!q.missed;
+      if (filter === "flagged") return !!q.flagged;
+      if (filter && filter.indexOf("std:") === 0) return q.std === filter.slice(4);
+      return true;
+    });
+    if (!list.length) {
+      toast(filter === "missed" ? "لا توجد أخطاء مسجلة بعد — أكمل محاولة أولاً أو اختر «كل الأسئلة المتاحة»" : filter === "flagged" ? "لم تميّز أي سؤال بنجمة بعد — استخدم زر التمييز أثناء الحل" : "أكمل محاولتك الأولى لفتح كامل الأسئلة المتاحة");
+      return;
+    }
+    // Interleave shuffle
+    list = list.slice().sort(function() { return Math.random() - 0.5; }).slice(0, count || 10);
+    v5LaunchStudioSession(list, mode || "tutor", filter === "missed" ? "🔁 مراجعة أخطائي (وضع المذاكرة الفورية)" : filter === "flagged" ? "⭐ مراجعة الأسئلة المميزة" : "🎯 جلسة تدريب مخصصة", false);
+  };
+  window.v5StartCustomSession = function() {
+    var f = (document.getElementById("v5-b-filter") || {}).value || "all";
+    var md = (document.getElementById("v5-b-mode") || {}).value || "tutor";
+    var cnt = Number((document.getElementById("v5-b-count") || {}).value) || 10;
+    v5QuickLaunch(f, md, cnt);
+  };
+  window.v5StartMasteryChallenge = function() {
+    var all = v5GetAvailablePool();
+    if (all.length < 3) { toast("أكمل محاولتك الأولى لتفعيل تحدي الإتقان اليومي المتداخل"); return; }
+    var m = v5LoadMastery();
+    var byStd = {};
+    all.forEach(function(q) { var sid = q.std || "s1"; (byStd[sid] = byStd[sid] || []).push(q); });
+    var stdKeys = Object.keys(byStd).sort(function(a, b) { return (m[a] || 0) - (m[b] || 0); });
+    var picked = [];
+    var chosenStds = stdKeys.slice(0, 3);
+    // Round-robin interleave (2 questions per standard, non-adjacent)
+    for (var round = 0; round < 2; round++) {
+      chosenStds.forEach(function(sid) {
+        var arr = byStd[sid];
+        if (arr && arr[round]) picked.push(arr[round]);
+      });
+    }
+    if (picked.length < 6) {
+      all.forEach(function(q) {
+        if (picked.length < 6 && !picked.some(function(x) { return x.id === q.id; })) picked.push(q);
+      });
+    }
+    v5LaunchStudioSession(picked, "tutor", "⚡ تحدي الإتقان اليومي (6 أسئلة متداخلة)", true);
+  };
+  function v5LaunchStudioSession(qs, mode, title, isMastery) {
+    clearInterval(__v5StudioTimer);
+    __v5Studio = { qs: qs, mode: mode, title: title, isMastery: !!isMastery, idx: 0, ans: {}, strikes: {}, done: false, secs: qs.length * 70 };
+    var tEl = document.getElementById("v5-studio-title");
+    if (tEl) tEl.textContent = title;
+    var tmEl = document.getElementById("v5-studio-timer");
+    if (tmEl) {
+      if (mode === "timed") {
+        tmEl.classList.remove("hidden");
+        __v5StudioTimer = setInterval(function() {
+          if (!__v5Studio || __v5Studio.done) { clearInterval(__v5StudioTimer); return; }
+          __v5Studio.secs--;
+          var mm = Math.floor(Math.max(0, __v5Studio.secs) / 60), ss = Math.max(0, __v5Studio.secs) % 60;
+          tmEl.textContent = "⏱️ " + (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss;
+          if (__v5Studio.secs <= 0) { clearInterval(__v5StudioTimer); v5FinishStudio(); }
+        }, 1000);
+      } else {
+        tmEl.classList.add("hidden");
+      }
+    }
+    v5RenderStudioQ();
+    var mod = document.getElementById("v5-studio-modal");
+    if (mod) mod.classList.remove("hidden");
+  }
+  function v5RenderStudioQ() {
+    var body = document.getElementById("v5-studio-body");
+    if (!body || !__v5Studio) return;
+    if (__v5Studio.done) { v5RenderStudioSummary(); return; }
+    var q = __v5Studio.qs[__v5Studio.idx];
+    var sel = __v5Studio.ans[__v5Studio.idx];
+    var isTutor = __v5Studio.mode === "tutor";
+    var answered = sel !== undefined;
+    var letters = ["أ", "ب", "ج", "د"];
+    var optsHtml = q.options.map(function(o, oi) {
+      var cls = "opt-btn";
+      if (isTutor && answered) {
+        if (oi === q.correct) cls += " correct";
+        else if (oi === sel) cls += " wrong";
+      } else if (sel === oi) {
+        cls += " selected";
+      }
+      return '<button type="button" class="' + cls + '" style="width:100%;margin-bottom:7px;text-align:right;" onclick="v5PickStudio(' + oi + ')"><span><strong>' + letters[oi] + ')</strong> ' + renderMathText(o) + '</span></button>';
+    }).join("");
+    var fbHtml = (isTutor && answered)
+      ? window.__v5RenderRichFeedback(q, sel, sel !== q.correct) + ((q.svg && curTrack() && curTrack().svgs && curTrack().svgs[q.svg]) ? '<div class="svg-frame"><img src="' + curTrack().svgs[q.svg] + '" alt="شكل توضيحي" /></div>' : "")
+      : "";
+    var isLast = __v5Studio.idx === __v5Studio.qs.length - 1;
+    body.innerHTML =
+      '<div style="display:flex;justify-content:space-between;font-size:.8rem;color:#64748b;margin-bottom:8px;">' +
+        '<span>سؤال ' + (__v5Studio.idx + 1) + ' من ' + __v5Studio.qs.length + ' • ' + esc(q.indicator || q.std || "") + '</span>' +
+        '<span>' + (isTutor ? '🎓 شرح فوري بعد الاختيار' : '⏱️ سبرنت زمني') + '</span>' +
+      '</div>' +
+      '<div style="font-size:1.02rem;font-weight:800;margin-bottom:12px;line-height:1.7;">' + renderMathText(q.text) + '</div>' +
+      optsHtml + fbHtml +
+      '<div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding-top:10px;border-top:1px solid #e2e8f0;">' +
+        (__v5Studio.idx > 0 ? '<button type="button" class="btn btn-outline btn-sm" onclick="v5MoveStudio(-1)">→ السابق</button>' : '<span></span>') +
+        (isLast ? '<button type="button" class="btn btn-sm" style="background:#0f766e;color:#fff;border:none;" onclick="v5FinishStudio()">✓ إنهاء وعرض الخلاصة</button>'
+                : '<button type="button" class="btn btn-sm" style="background:#0f172a;color:#fff;border:none;" onclick="v5MoveStudio(1)">التالي ←</button>') +
+      '</div>';
+  }
+  window.v5PickStudio = function(oi) {
+    if (!__v5Studio) return;
+    if (__v5Studio.mode === "tutor" && __v5Studio.ans[__v5Studio.idx] !== undefined) return;
+    __v5Studio.ans[__v5Studio.idx] = oi;
+    v5RenderStudioQ();
+  };
+  window.v5MoveStudio = function(d) {
+    if (!__v5Studio) return;
+    var nxt = __v5Studio.idx + d;
+    if (nxt >= 0 && nxt < __v5Studio.qs.length) { __v5Studio.idx = nxt; v5RenderStudioQ(); }
+  };
+  window.v5FinishStudio = function() {
+    if (!__v5Studio) return;
+    clearInterval(__v5StudioTimer);
+    __v5Studio.done = true;
+    // Update 4-tier mastery if Mastery Challenge
+    if (__v5Studio.isMastery) {
+      var m = v5LoadMastery();
+      var byS = {};
+      __v5Studio.qs.forEach(function(q, i) {
+        var sid = q.std || "s1";
+        byS[sid] = byS[sid] || { ok: 0, tot: 0 };
+        byS[sid].tot++;
+        if (__v5Studio.ans[i] === q.correct) byS[sid].ok++;
+      });
+      Object.keys(byS).forEach(function(sid) {
+        var cur = m[sid] || 0;
+        if (byS[sid].ok === byS[sid].tot && byS[sid].tot > 0) m[sid] = Math.min(3, cur + 1);
+        else if (byS[sid].ok === 0) m[sid] = Math.max(0, cur - 1);
+      });
+      v5SaveMastery(m);
+      v5RenderStudioDashboard();
+    }
+    v5RenderStudioSummary();
+  };
+  function v5RenderStudioSummary() {
+    var body = document.getElementById("v5-studio-body");
+    if (!body || !__v5Studio) return;
+    var ok = 0;
+    var missedHtml = "";
+    __v5Studio.qs.forEach(function(q, i) {
+      var u = __v5Studio.ans[i];
+      if (u === q.correct) ok++;
+      else {
+        missedHtml += '<div style="padding:10px;border:1px solid #fecaca;border-radius:10px;margin-top:8px;background:#fff;">' +
+          '<div style="font-weight:800;font-size:.9rem;">' + renderMathText(q.text) + '</div>' +
+          window.__v5RenderRichFeedback(q, u, true) + '</div>';
+      }
+    });
+    var pct = Math.round((ok / Math.max(1, __v5Studio.qs.length)) * 100);
+    body.innerHTML =
+      '<div style="text-align:center;padding:14px;border-radius:12px;background:#f0fdfa;border:1px solid #99f6e4;margin-bottom:12px;">' +
+        '<div style="font-size:1.5rem;font-weight:900;color:#0f766e;">' + pct + '% (' + ok + ' / ' + __v5Studio.qs.length + ')</div>' +
+        '<div style="font-size:.85rem;color:#334155;margin-top:4px;">' + (__v5Studio.isMastery ? 'تم تحديث شارات إتقان المعايير تلقائياً في لوحتك!' : 'أحسنت! الجلسات القصيرة المتداخلة تبني ثباتاً عالياً قبل الاختبار.') + '</div>' +
+      '</div>' +
+      (missedHtml ? '<div style="font-weight:800;margin-bottom:4px;">مراجعة أخطاء هذه الجلسة:</div>' + missedHtml : '<div style="text-align:center;color:#059669;font-weight:800;">🏆 ممتاز! إتقان كامل بدون أي خطأ في هذه الجلسة.</div>');
+  }
+  window.v5CloseModal = function(id) {
+    if (id === "v5-studio-modal") clearInterval(__v5StudioTimer);
+    var m = document.getElementById(id);
+    if (m) m.classList.add("hidden");
+  };
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+      ["v5-studio-modal", "v5-notebook-modal", "v5-changes-modal"].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el && !el.classList.contains("hidden")) window.v5CloseModal(id);
+      });
+    }
+  });
+
   function openDashboard() {
     var tr = curTrack();
     $("btn-logout").classList.remove("hidden");
     $("dash-track-badge").textContent = (tr.id === "m1" ? "📐 " : "∫ ") + tr.name_ar;
     $("dash-welcome").textContent = "أهلاً بك، " + state.session.name;
     renderExamCountdown(true);
+    if (typeof v5RenderStudioDashboard === "function") v5RenderStudioDashboard();
+    setTimeout(maybeStartOnboardingTour, 450);
     var rem = Math.max(0, state.session.maxAttempts - state.session.usedAttempts);
     $("dash-meta").textContent = "الكود: " + state.session.code + " • المحاولات المتبقية: " + rem + " من " + state.session.maxAttempts;
     $("vault-count").textContent = loadVault().length;
@@ -962,7 +1656,7 @@
   }
 
 
-  document.addEventListener("keydown", function(e) { if (e.key === "Escape" && window.closeAttemptArchive) window.closeAttemptArchive(); });
+  document.addEventListener("keydown", function(e) { if (e.key === "Escape") { if (window.closeAttemptArchive) window.closeAttemptArchive(); if (window.finishOnboardingTour) finishOnboardingTour(); } });
   window.closeAttemptArchive = function() { var m = document.getElementById("attempt-archive-modal"); if (m) m.classList.add("hidden"); };
   window.openAttemptArchive = function(idx) {
     var hist = loadHistory();
@@ -1060,6 +1754,7 @@
     state.examRem = remedial || {};
     state.examIdx = 0;
     state.examAns = {};
+    state.examFirstAns = {};
     state.examFlags = {};
     state.examStrikes = {};
     state.examTimes = {};
@@ -1120,7 +1815,7 @@
     $("exam-nav").innerHTML = navHtml;
   }
 
-  window.pickExam = function(oi) { state.examAns[state.examIdx] = oi; renderExamQ(); };
+  window.pickExam = function(oi) { if (state.examFirstAns[state.examIdx] === undefined) state.examFirstAns[state.examIdx] = oi; state.examAns[state.examIdx] = oi; renderExamQ(); };
   window.pickConf = function(lvl) { state.examConf[state.examIdx] = (state.examConf[state.examIdx] === lvl ? '' : lvl); renderExamQ(); };
   window.toggleStrike = function(oi) {
     state.examStrikes[state.examIdx] = state.examStrikes[state.examIdx] || {};
@@ -1183,6 +1878,21 @@
     var durationSec = Math.round((Date.now() - state.examStartedAt) / 1000);
     var peerPct = Math.min(98, Math.max(18, Math.round(scorePct * 0.92 + 5)));
 
+    var ansChanges = { w2r: 0, r2w: 0, w2w: 0, items: [] };
+    var wrongMap = {};
+    state.examQs.forEach(function(q, qi) {
+      var f = state.examFirstAns ? state.examFirstAns[qi] : undefined;
+      var u = state.examAns[qi];
+      if (u !== q.correct) wrongMap[qi] = true;
+      if (f !== undefined && u !== undefined && f !== u) {
+        var tp = (f !== q.correct && u === q.correct) ? "w2r" : (f === q.correct && u !== q.correct) ? "r2w" : "w2w";
+        ansChanges[tp]++;
+        ansChanges.items.push({ id: q.id, indicator: q.indicator, text: q.text, options: q.options, correct: q.correct, feedback: q.feedback, firstChoice: f, finalChoice: u, type: tp });
+      }
+    });
+    if (typeof v5SyncUnlockedPool === "function") v5SyncUnlockedPool(state.examQs, state.examFlags, wrongMap);
+    if (typeof v5UpdateMasteryFromScores === "function") v5UpdateMasteryFromScores(stdScores);
+
     var result = {
       attemptNo: state.examAttemptNo,
       date: new Date().toLocaleDateString("ar-SA"),
@@ -1195,7 +1905,8 @@
       matrix: { qFastOk: qFastOk, qSlowOk: qSlowOk, qRushErr: qRushErr, qGapErr: qGapErr },
       peerPercentile: peerPct,
       highConfErrs: highConfErrs,
-      confUsed: confUsed
+      confUsed: confUsed,
+      ansChanges: ansChanges
     };
     state.lastResult = result;
 
@@ -1284,6 +1995,7 @@
       q1Html += '<div style="margin-top:8px;padding:9px 13px;border-radius:12px;background:#ecfdf5;border-right:4px solid #059669;font-size:.84rem;">' +
         '<strong>✅ معايرة ثقة ممتازة:</strong> لم تقع في أي خطأ ثقة مفرطة في هذه المحاولة!</div>';
     }
+    if (r.ansChanges && typeof window.__v5RenderChangesSummary === "function") q1Html += window.__v5RenderChangesSummary(r.ansChanges);
     if (q1Html) $("res-summary-card").innerHTML += q1Html;
 
     $("res-pb-heading").textContent = "الدليل البصري والتكتيكي الشامل — " + tr.name_ar + " (PDF)";
@@ -1365,16 +2077,20 @@
     var item = v[idx];
     var stg = item.srStage || 0;
     var stgLabels = ["مرحلة 1 (تثبيت اليوم 1)", "مرحلة 2 (مراجعة بعد 3 أيام)", "مرحلة 3 (تثبيت نهائي بعد 7 أيام)"];
-    var nextLabel = stg === 0 ? "تأجيل 3 أيام" : stg === 1 ? "تأجيل 7 أيام" : "إغلاق كمتقَن ✓";
+    var d1 = window.__v5SrNextDays ? window.__v5SrNextDays(1) : 3;
+    var d2 = window.__v5SrNextDays ? window.__v5SrNextDays(2) : 7;
+    var dlExam = window.__v5DaysToExam ? window.__v5DaysToExam() : 999;
+    var clampBadge = dlExam <= 14 ? ' <span class="badge b-amber">⚡ ضغط التباعد نشط (متبقي ' + dlExam + ' يوم)</span>' : '';
+    var nextLabel = stg === 0 ? ("تأجيل " + d1 + " أيام") : stg === 1 ? ("تأجيل " + d2 + " أيام") : "إغلاق كمتقَن ✓";
     var hiBadge = item.highConf ? ' <span class="badge b-red">🔥 خطأ ثقة مفرطة</span>' : '';
     $("vault-body").innerHTML =
       '<div style="padding:9px 12px;border-radius:10px;background:#eef2ff;font-size:.83rem;margin-bottom:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">' +
-      '<span><strong>🔁 التكرار المتباعد (1–3–7 أيام):</strong> مستحق اليوم <strong>' + dueCount + '</strong> من ' + v.length + '</span>' +
+      '<span><strong>🔁 التكرار المتباعد الذكي (FSRS-lite):</strong> مستحق اليوم <strong>' + dueCount + '</strong> من ' + v.length + clampBadge + '</span>' +
       '<span style="color:var(--indigo);font-weight:700;">' + (stgLabels[stg] || stgLabels[0]) + '</span></div>' +
       '<div style="font-size:.82rem;color:var(--muted);margin-bottom:8px;">بطاقة ' + (idx + 1) + ' من ' + v.length + ' • المعيار ' + esc(item.indicator) + hiBadge + '</div>' +
       '<div class="flashcard" onclick="flipVault()">' +
       (state.vaultFlipped
-        ? '<div style="color:#065f46;font-weight:800;margin-bottom:8px;">✅ الإجابة الصحيحة: ' + renderMathText(item.answer) + '</div><div style="font-size:.92rem;">' + renderMathText(item.feedback) + '</div>'
+        ? '<div style="color:#065f46;font-weight:800;margin-bottom:8px;">✅ الإجابة الصحيحة: ' + renderMathText(item.answer) + '</div>' + (window.__v5RenderRichFeedback ? window.__v5RenderRichFeedback(item, -1, true) : '<div style="font-size:.92rem;">' + renderMathText(item.feedback) + '</div>')
         : '<div style="font-size:1.05rem;font-weight:700;">' + renderMathText(item.text) + '</div><div style="margin-top:14px;font-size:.82rem;color:var(--indigo);">اضغط على البطاقة لإظهار الإجابة والتبرير</div>') +
       '</div>' +
       '<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;">' +
@@ -1394,8 +2110,9 @@
         toast("🏆 ممتاز! أتممت مراحل التكرار المتباعد وأُغلقت البطاقة نهائياً");
       } else {
         it.srStage = stg;
-        it.srNextDue = Date.now() + (stg === 1 ? 3 : 7) * 86400000;
-        toast("✅ تم ترحيل البطاقة للمراجعة القادمة بعد " + (stg === 1 ? "3 أيام" : "7 أيام"));
+        var waitD = window.__v5SrNextDays ? window.__v5SrNextDays(stg) : (stg === 1 ? 3 : 7);
+        it.srNextDue = Date.now() + waitD * 86400000;
+        toast("✅ تم ترحيل البطاقة للمراجعة القادمة بعد " + waitD + " يوم");
         state.vaultIdx = (idx + 1) % v.length;
       }
     } else {
@@ -1877,6 +2594,22 @@
     e.preventDefault();
     sendQuestion(inputEl.value);
   });
+
+  window.__askSanadError = function(qText, userOpt, correctOpt, fb) {
+    ["attempt-archive-modal", "v5-studio-modal", "v5-notebook-modal", "v5-changes-modal"].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
+    });
+    drawer.classList.add("open");
+    refreshModeLabel();
+    if (!greeted) {
+      greeted = true;
+      addMsg("bot", "أهلاً بك! أنا **سند برو**، دعنا نفكك سبب الخطأ في هذا السؤال خطوة بخطوة:");
+    }
+    var p = "أخطأت في هذا السؤال: «" + String(qText || "").slice(0, 260) + "» — اختياري كان: (" + String(userOpt || "لم أجب") + ") بينما الإجابة الصحيحة: (" + String(correctOpt || "") + "). اشرح لي ببساطة لماذا خياري غير دقيق وكيف أتجنب هذا الفخ في اختبار قياس؟";
+    sendQuestion(p);
+  };
+
 })();
 </script>
 
@@ -1950,7 +2683,8 @@
         var end = new Date(dt.getTime() + 15 * 60000);
         var q = CAL_QUOTES[idx % CAL_QUOTES.length];
         var title = "🔔 اليوم " + (idx + 1) + ": " + q;
-        var desc = q + "\n\nادخل مباشرة لمتابعة خطتك وإغلاق نقاط الضعف في " + CAL_BRAND + ":\n" + CAL_URL;
+        var ifThen = (window.__v5GetIfThen && window.__v5GetIfThen()) ? ("🎯 خطتك (إذا… فإن): " + window.__v5GetIfThen() + "\n\n") : "";
+        var desc = ifThen + q + "\n\nادخل مباشرة لمتابعة خطتك وإغلاق نقاط الضعف في " + CAL_BRAND + ":\n" + CAL_URL;
         lines.push("BEGIN:VEVENT");
         lines.push("UID:" + CAL_SLUG + "-day" + (idx + 1) + "-" + Date.now() + "@etecpro");
         lines.push("DTSTAMP:" + stamp);
@@ -2011,8 +2745,49 @@
 })();
 </script>
 
-  <div id="attempt-archive-modal" class="arc-backdrop hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+  
+<!-- v5.0 Modals (z-index: 982, above archive 980 and Sanad 960, below tour 985) -->
+<div id="v5-studio-modal" class="v5-modal-overlay hidden" onclick="if(event.target===this)v5CloseModal('v5-studio-modal')">
+  <div class="v5-modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;">
+      <strong id="v5-studio-title" style="font-size:1.02rem;color:#0f172a;">🎯 جلسة التدريب الذكي</strong>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span id="v5-studio-timer" class="hidden" style="font-weight:800;font-size:.85rem;color:#b45309;background:#fef3c7;padding:4px 9px;border-radius:999px;">⏱️ 00:00</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="v5CloseModal('v5-studio-modal')">إغلاق ✕</button>
+      </div>
+    </div>
+    <div id="v5-studio-body"></div>
+  </div>
+</div>
+
+<div id="v5-notebook-modal" class="v5-modal-overlay hidden" onclick="if(event.target===this)v5CloseModal('v5-notebook-modal')">
+  <div class="v5-modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;">
+      <strong style="font-size:1.02rem;color:#0f172a;">📓 كراستي الذكية (قواعد ليلة الاختبار)</strong>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" style="background:#0f766e;color:#fff;border:none;" onclick="v5ExportNotebookPdf()">📄 تصدير PDF</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="v5CloseModal('v5-notebook-modal')">إغلاق ✕</button>
+      </div>
+    </div>
+    <div id="v5-notebook-body"></div>
+  </div>
+</div>
+
+<div id="v5-changes-modal" class="v5-modal-overlay hidden" onclick="if(event.target===this)v5CloseModal('v5-changes-modal')">
+  <div class="v5-modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;">
+      <strong style="font-size:1.02rem;color:#0f172a;">🔄 الأسئلة التي غيّرت إجابتك فيها</strong>
+      <button type="button" class="btn btn-outline btn-sm" onclick="v5CloseModal('v5-changes-modal')">إغلاق ✕</button>
+    </div>
+    <div id="v5-changes-body"></div>
+  </div>
+</div>
+
+<div id="attempt-archive-modal" class="arc-backdrop hidden" onclick="if(event.target===this)this.classList.add('hidden')">
     <div class="arc-modal" id="attempt-archive-body"></div>
+  </div>
+  <div id="onboarding-tour-modal" class="tour-backdrop hidden" onclick="if(event.target===this)finishOnboardingTour()">
+    <div class="tour-card" id="onboarding-tour-body"></div>
   </div>
 </body>
 </html>
